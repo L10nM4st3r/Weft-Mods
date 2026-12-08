@@ -67,4 +67,6 @@ jobs:
           mods: |          # the mod folders; default: the repository root
             beauty_of_nature
             slow_start
+            advanced_technology
             tetanus
+            keytips

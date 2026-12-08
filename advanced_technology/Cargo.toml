@@ -12,7 +12,7 @@ crate-type = ["cdylib"]
 [dependencies]
 weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
 base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
-lion_lib = { path = "../lion_lib" }
+lion_lib_api = { path = "../lion_lib/api" }
 keytips_api = { path = "../keytips/api" }
 advanced_technology_api = { path = "api" }
 

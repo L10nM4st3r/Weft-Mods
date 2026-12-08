@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }

@@ -5,7 +5,7 @@
 //!
 //! Names here are full (`base:..`): the statics compile into whichever mod uses them.
 
-use base_api::{FOOD, HUNGER, eat as vanilla_eat};
+use base_api::{components::FOOD, components::HUNGER, components::eat as vanilla_eat};
 use weft_sdk::{comps::dimension::DAY_LENGTH, *};
 
 static ALWAYS_EATABLE: Tag = Tag::named("can_always_eat");
@@ -127,7 +127,6 @@ value! {
     pub struct Temperature {
         pub body_temperature: f32,
         pub environmental_temperature: f32,
-        pub update_tick: u16,
         pub arrow_frame: u8,
         pub arrow_direction: u8,
         pub overlay_frame: u8

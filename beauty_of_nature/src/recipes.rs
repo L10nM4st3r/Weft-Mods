@@ -1,10 +1,10 @@
-use base_api::{CRAFTING, SMELTING};
+use base_api::recipes::{CRAFTING, SMELTING};
 use weft_sdk::*;
 
 pub fn register(r: &mut Registry) {
-    r.shaped(&CRAFTING, "base:cobblestone", 1, &["##", "##"], &[('#', "#stone_pebble")]);
-    r.shaped(&CRAFTING, "base:raw_iron", 1, &["##", "##"], &[('#', "#iron_pebble")]);
-    r.shaped(&CRAFTING, "coarse_dirt", 1, &["#g", "g#"], &[('#', "base:dirt"), ('g', "base:gravel")]);
+    r.shaped(&CRAFTING, "base:cobbled_limestone", 1, &["##", "##"], &[('#', "#stone_pebble")]);
+    r.shaped(&CRAFTING, "#raw_ores/{m}", 1, &["##", "##"], &[('#', "#pebble/{m}")])
+        .named("beauty_of_nature:pebble_to_ore");
     r.shapeless(&CRAFTING, "base:stick", 1, &["#branch"], 0);
     r.shapeless(&SMELTING, "dense_rock", 1, &["#cobbled_dense_rock"], 200);
 }

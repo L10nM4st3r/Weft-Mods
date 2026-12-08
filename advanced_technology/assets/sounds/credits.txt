@@ -1,0 +1,2 @@
+generator_hum -> https://freesound.org/people/qubodup/sounds/861960/
+generator_fail -> https://freesound.org/people/Silencer1337/sounds/123921/

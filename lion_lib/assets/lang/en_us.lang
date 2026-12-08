@@ -1,0 +1,10 @@
+mod.lion_lib.name = Lion Lib
+mod.lion_lib.description = A library mod that adds helpers for: -Creating Tools - Adding ores
+mod.lion_lib.authors = L10nM4st3r
+
+
+shape.ore_coal = {0} Coal Ore
+shape.ore_iron = {0} Iron Ore
+shape.ore_gold = {0} Gold Ore
+shape.ore_diamond = {0} Diamond Ore
+shape.ore_redstone = {0} Redstone Ore

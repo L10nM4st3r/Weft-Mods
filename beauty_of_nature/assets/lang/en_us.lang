@@ -2,31 +2,55 @@ mod.beauty_of_nature.name = Beauty Of Nature
 mod.beauty_of_nature.description = Adds new plants, rocks, and natural decorations.\nFinally, the birch forest update we've all been waiting for.
 mod.beauty_of_nature.authors = L10nM4st3r
 
+entity.beauty_of_nature.crow = Crow
+
+
+block.beauty_of_nature.slate = Slate
+block.beauty_of_nature.cobbled_slate = Cobbled Slate
+block.beauty_of_nature.mossy_cobbled_slate = Mossy Cobbled Slate
+
+block.beauty_of_nature.slate_wall = Slate Wall
+block.beauty_of_nature.cobbled_slate_wall = Cobbled Slate Wall
+block.beauty_of_nature.mossy_cobbled_slate_wall = Mossy Cobbled Slate Wall
+
+
+block.beauty_of_nature.dense_rock = Dense Rock
+block.beauty_of_nature.cobbled_dense_rock = Cobbled Dense Rock
+block.beauty_of_nature.mossy_cobbled_dense_rock = Mossy Cobbled Dense Rock
+block.beauty_of_nature.smooth_dense_rock = Smooth Dense Rock
+block.beauty_of_nature.dense_rock_tiles = Dense Rock Tiles
+block.beauty_of_nature.cracked_dense_rock_tiles = Cracked Dense Rock Tiles
+block.beauty_of_nature.mossy_dense_rock_tiles = Mossy Dense Rock Tiles
+block.beauty_of_nature.dense_rock_bricks = Dense Rock Bricks
+block.beauty_of_nature.cracked_dense_rock_bricks = Cracked Dense Rock Bricks
+block.beauty_of_nature.mossy_dense_rock_bricks = Mossy Dense Rock Bricks
+block.beauty_of_nature.dense_rock_pillar = Dense Rock Pillar
+
+block.beauty_of_nature.dense_rock_wall = Dense Rock Wall
+block.beauty_of_nature.cobbled_dense_rock_wall = Cobbled Dense Rock Wall
+block.beauty_of_nature.mossy_cobbled_dense_rock_wall = Mossy Cobbled Dense Rock Wall
+block.beauty_of_nature.smooth_dense_rock_wall = Smooth Dense Rock Wall
+block.beauty_of_nature.dense_rock_tiles_wall = Dense Rock Tiles Wall
+block.beauty_of_nature.cracked_dense_rock_tiles_wall = Cracked Dense Rock Tiles Wall
+block.beauty_of_nature.mossy_dense_rock_tiles_wall = Mossy Dense Rock Tiles Wall
+block.beauty_of_nature.dense_rock_bricks_wall = Dense Rock Bricks Wall
+block.beauty_of_nature.cracked_dense_rock_bricks_wall = Cracked Dense Rock Bricks Wall
+block.beauty_of_nature.mossy_dense_rock_bricks_wall = Mossy Dense Rock Bricks Wall
+
+block.beauty_of_nature.mushroom_block_inner = Mushroom Block Inner
+block.beauty_of_nature.mushroom_stem = Mushroom Stem
+block.beauty_of_nature.brown_mushroom_cap = Brown Mushroom Block
+block.beauty_of_nature.red_mushroom_cap = Red Mushroom Block
+block.beauty_of_nature.purple_mushroom_cap = Purple Mushroom Block
+block.beauty_of_nature.purple_mushroom = Purple Mushroom
+block.beauty_of_nature.large_clover = Large Clover
+block.beauty_of_nature.overgrown_grass = Overgrown Grass
 block.beauty_of_nature.blue_orchid = Blue Orchid
 block.beauty_of_nature.branch = Branch
 block.beauty_of_nature.stone_pebble = Stone Pebble
 block.beauty_of_nature.iron_pebble = Iron Pebble
+block.beauty_of_nature.copper_pebble = Copper Pebble
 block.beauty_of_nature.cactus_flower = Cactus Flower
-block.beauty_of_nature.dense_rock = Dense Rock
-block.beauty_of_nature.coarse_dirt = Coarse Dirt
-block.beauty_of_nature.cobbled_dense_rock = Cobbled Dense Rock
-block.beauty_of_nature.dense_rock_coal_ore = Dense Rock Coal Ore
-block.beauty_of_nature.dense_rock_iron_ore = Dense Rock Iron Ore
-block.beauty_of_nature.dense_rock_gold_ore = Dense Rock Gold Ore
-block.beauty_of_nature.dense_rock_redstone_ore = Dense Rock Redstone Ore
-block.beauty_of_nature.dense_rock_diamond_ore = Dense Rock Diamond Ore
-block.beauty_of_nature.super_dense_rock = Super Dense Rock
-block.beauty_of_nature.super_dense_rock_coal_ore = Super Dense Rock Coal Ore
-block.beauty_of_nature.super_dense_rock_iron_ore = Super Dense Rock Iron Ore
-block.beauty_of_nature.super_dense_rock_gold_ore = Super Dense Rock Gold Ore
-block.beauty_of_nature.super_dense_rock_redstone_ore = Super Dense Rock Redstone Ore
-block.beauty_of_nature.super_dense_rock_diamond_ore = Super Dense Rock Diamond Ore
-block.beauty_of_nature.ultra_dense_rock = Ultra Dense Rock
-block.beauty_of_nature.ultra_dense_rock_coal_ore = Ultra Dense Rock Coal Ore
-block.beauty_of_nature.ultra_dense_rock_iron_ore = Ultra Dense Rock Iron Ore
-block.beauty_of_nature.ultra_dense_rock_gold_ore = Ultra Dense Rock Gold Ore
-block.beauty_of_nature.ultra_dense_rock_redstone_ore = Ultra Dense Rock Redstone Ore
-block.beauty_of_nature.ultra_dense_rock_diamond_ore = Ultra Dense Rock Diamond Ore
 block.beauty_of_nature.lower_mantle_rock = Lower Mantle Rock
 block.beauty_of_nature.upper_mantle_rock = Upper Mantle Rock
 block.beauty_of_nature.lower_mantle_rock.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}This super hot rock could possibly be refined to extract its valuable metals.{/on_key}
@@ -43,6 +67,22 @@ item.beauty_of_nature.onion = Onion
 item.beauty_of_nature.core_liquid_bucket = Bucket of Molten Outer Core
 block.beauty_of_nature.dead_bush = Dead Bush
 block.beauty_of_nature.dry_grass = Dry Grass
-block.beauty_of_nature.brown_mushroom = Brown Mushroom
-block.beauty_of_nature.red_mushroom = Red Mushroom
-block.beauty_of_nature.brown_shelf_mushroom = Brown Shelf Mushroom
+block.beauty_of_nature.wet_dirt = Wet Dirt
+
+
+
+shape.grass = {0} Grass
+shape.purple_mycelium = Purple {0} Mycelium
+block.base.dirt_purple_mycelium = Purple Mycelium
+shape.blue_mycelium = Blue {0} Mycelium
+block.base.dirt_blue_mycelium = Blue Mycelium
+shape.dark_purple_mycelium = Dark Purple {0} Mycelium
+block.base.dirt_dark_purple_mycelium = Dark Purple Mycelium
+shape.orange_mycelium = Orange {0} Mycelium
+block.base.dirt_orange_mycelium = Orange Mycelium
+shape.pink_mycelium = Pink {0} Mycelium
+block.base.dirt_pink_mycelium = Pink Mycelium
+shape.white_mycelium = White {0} Mycelium
+block.base.dirt_white_mycelium = White Mycelium
+shape.glowing_blue_mycelium = Glowing {0} Mycelium
+block.base.dirt_glowing_blue_mycelium = Glowing Mycelium

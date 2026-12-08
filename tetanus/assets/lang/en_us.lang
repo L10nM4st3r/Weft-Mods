@@ -69,6 +69,8 @@ config.tetanus.temperature_update_frequency.tooltip = The frequency - in ticks -
 
 
 
+hud.element.tetanus.thirst = Thirst
+hud.element.tetanus.temperature = Temperature
 
 
 hud.tetanus.cold_cold = {align:center}{img:tetanus:temperature/cold}{/align}

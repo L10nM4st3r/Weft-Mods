@@ -1,0 +1,72 @@
+mod.keytips.name = KeyTips
+mod.keytips.description = Adds keyword tooltips to every block or item in a very Terraria-like style.
+mod.keytips.authors = L10nM4st3r
+keytips.tooltip = {0}
+tagged.fuel =
+
+color.keytips_description = {#a1b4b7}
+color.keytips_flavor_text = {#8f7e96}
+
+
+config.keytips.remove_placeable_keyword = Remove 'Placeable' forced by mods
+config.keytips.remove_placeable_keyword.tooltip = Enabling this will remove the placeable keyword from any block or item that is manually added them from a mod (not recommended).
+
+config.keytips.add_placeable_keyword_blocks = 'Placeable' for blocks
+config.keytips.add_placeable_keyword_blocks.tooltip = Disabling this will disable adding the "placeable" keyword to all blocks automatically. This will not disable mods that add it manually.
+
+config.keytips.add_placeable_keyword_items = 'Placeable' for items
+config.keytips.add_placeable_keyword_items.tooltip = Disabling this will disable adding the "placeable" keyword to all items with a placeable block automatically. This will not disable mods that add it manually.
+
+config.keytips.enable_flavor_text = Enable flavor text
+config.keytips.enable_flavor_text.tooltip = Whether or not to show flavor text in tooltips. These often contain jokes, memes, or references, and do not effect gameplay.
+
+config.keytips.disabled_keywords = Disabled Keywords
+config.keytips.disabled_keywords.tooltip = A list of all keywords you want disabled, separated with commas. Example: `placeable, gui, storage`.
+
+config.keytips.disabled_stats = Disabled Stats
+config.keytips.disabled_stats.tooltip = A list of all keywords you want disabled, separated with commas. Example: `fuel, stores_energy`.
+
+
+
+keytips.keyword.placeable = {#06585e}Placeable
+keytips.keyword.sticky = {#41d61b}Sticky
+keytips.keyword.conductive = {#c4972f}Conductive
+keytips.keyword.gravity = {#bf858a}Gravity
+keytips.keyword.crafter = {#936a19}Crafter
+keytips.keyword.storage = {#936a19}Storage
+keytips.keyword.light = {#efec81}Emits Light
+keytips.keyword.gui = {#4e4263}GUI
+keytips.keyword.material = {#6a6672}Material
+keytips.keyword.fuel = {#e26416}Fuel
+keytips.keyword.flammable = {#e26416}Flammable
+keytips.keyword.energy = {#f5fc2f}Energy
+
+
+keytips.stat.fuel = {#a09d9b}Fuel: {#e26416}{0}s {#a09d9b}({#e26416}{1}{#a09d9b} items)
+keytips.stat.transport_rate = {#a09d9b}Transport Rate: {#6a6672}{0}{#a09d9b} items every {#6a6672}{1}{#a09d9b} ticks
+keytips.stat.block_mining = {#a09d9b}Mining: {#4e4263}{0}{#a09d9b} level, {#6d8ca0}{1}{#a09d9b} pickaxe speed
+keytips.stat.consumes_energy = {#a09d9b}Energy Consumed: {#f5fc2f}{0}{#a09d9b}/T
+keytips.stat.generates_energy = {#a09d9b}Energy Generated: {#f5fc2f}{0}{#a09d9b}/T
+keytips.stat.stores_energy = {#a09d9b}Energy Storage Capacity: {#f5fc2f}{0}{#a09d9b}
+keytips.stat.smelting_speed = {#a09d9b}Smelting Speed: {#e26416}{0}%{#a09d9b}
+
+
+keytips.flavor_text.base:stick = 'It's sticky!'
+keytips.flavor_text.base:crafting_table = 'Also not known as a "Crafting Taber"'
+keytips.flavor_text.base:apple = 'One a day keeps the Doctor away!'
+
+keytips.description.base:wheat = Grows when it has light.
+keytips.description.base:farmland = Allows crops to be planted on it.
+keytips.description.base:chest = Can store items.
+keytips.description.base:ladder = Can be climbed.
+keytips.description.base:furnace = Burns fuel to smelt food and ores.
+keytips.description.base:crafting_table = Allows crafting most items in the game.
+keytips.description.base:woodcutter = Cuts a block into stairs, slabs, beams and eighths without losses.
+
+keytips.description.base:sapling = Grows into a tree with light and space above.
+keytips.description.base:birch_sapling = Grows into a tree with light and space above.
+keytips.description.base:spruce_sapling = Grows into a tree with light and space above.
+
+keytips.description.base:bush_sapling = Grows into a bush with light and space above.
+keytips.description.base:raspberry_sapling = Grows into a bush with light and space above.
+keytips.description.base:snowberry_sapling = Grows into a bush with light and space above.

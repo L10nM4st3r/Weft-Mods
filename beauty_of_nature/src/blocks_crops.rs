@@ -1,7 +1,9 @@
-use base_api::tabs::{FOOD, NATURAL};
-use base_api::{FLAMMABLE, FOOD as FOOD_VALUE, Food};
-use weft_sdk::*;
+use base_api::{
+    components::{FLAMMABLE, FOOD as FOOD_VALUE, Food},
+    tabs::{FOOD, NATURAL},
+};
 use tetanus_api::{DRINK, Drink, drink_item};
+use weft_sdk::*;
 
 /// Each crop: a wild plant found in the world, the crop it is planted as on farmland, and the
 /// food both give.
@@ -22,7 +24,8 @@ pub fn register(r: &mut Registry) {
             .shares_cell_with("#water")
             .tag("wild_crop")
             .tab(&NATURAL);
-        r.loot(wild).pool(Pool::new().entry(Entry::item(name).count(1, 3)));
+        r.loot(wild)
+            .pool(Pool::new().entry(Entry::item(name).count(1, 3)));
 
         r.block(crop)
             .sound_group("base:block.grass")
@@ -43,7 +46,8 @@ pub fn register(r: &mut Registry) {
                     .entry(Entry::item(name).count(1, 3)),
             );
 
-        let item = r.item(Item::generated(name.into()))
+        let item = r
+            .item(Item::generated(name.into()))
             .use_ticks(32)
             .set(&FOOD_VALUE, Food { hunger: 3, saturation: 2.0 })
             //.tag("can_always_eat")
@@ -52,12 +56,10 @@ pub fn register(r: &mut Registry) {
             .set(&DRINK, Drink { thirst, wet_throat: thirst as f32 * 0.75 })
             .tab(&FOOD);
 
-
         if tetanus {
             item.on_use(drink_item);
-        }
-        else {
-            item.on_use(base_api::eat);
+        } else {
+            item.on_use(base_api::components::eat);
         }
     }
 }

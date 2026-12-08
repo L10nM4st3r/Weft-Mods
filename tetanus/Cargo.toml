@@ -1,6 +1,6 @@
 [package]
 name = "tetanus"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 
 
@@ -11,8 +11,8 @@ crate-type = ["cdylib"]
 # name = "examplemod"
 
 [dependencies]
-weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.11.6" }
-base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.11.6" }
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
 tetanus_api = { path = "api" }
 
 [workspace]

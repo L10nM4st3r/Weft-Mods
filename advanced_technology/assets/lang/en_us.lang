@@ -1,0 +1,403 @@
+mod.advanced_technology.name = Advanced Technology
+mod.advanced_technology.description = Adds advanced technology as the focus of mid-late-game gameplay.
+mod.advanced_technology.authors = L10nM4st3r
+
+
+config.advanced_technology.volume_machines = Machine Volume
+
+
+advanced_technology.energy = Energy {0}/{1}
+advanced_technology.heat = Heat {0}/{1}
+advanced_technology.research = Research
+advanced_technology.research_stage = Stage: {0}
+advanced_technology.required_research_stage = Research stage: {0}
+block.advanced_technology.fuel_slot = Fuel
+
+
+block.advanced_technology.chute = Item Chute
+block.advanced_technology.chute.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Moves items downwards, 16 at a time. Will drop onto the floor if there are no blocks below.{/on_key}
+menu.advanced_technology.chute = Item Chute
+
+
+block.advanced_technology.item_hopper = Item Hopper
+block.advanced_technology.item_hopper.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Picks up items dropped on top of it.{/on_key}
+menu.advanced_technology.item_hopper = Item Hopper
+
+
+block.advanced_technology.item_elevator = Item Elevator
+block.advanced_technology.item_elevator.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Moves items upwards, 16 at a time. Will throw items above it if there are no blocks to store it.{/on_key}
+menu.advanced_technology.item_elevator = Item Elevator
+
+
+block.advanced_technology.item_transporter = Item Transporter
+block.advanced_technology.item_transporter.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Moves items from storage blocks behind it, to storage blocks in-front of it, 8 items at a time.{/on_key}
+menu.advanced_technology.item_transporter = Item Transporter
+
+
+block.advanced_technology.solar_panel = Solar Panel
+block.advanced_technology.drill = Drill
+block.advanced_technology.drill.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Breaks blocks in front of it.{/on_key}
+
+block.advanced_technology.coal_generator_broken = Damaged Combustion Generator
+menu.advanced_technology.coal_generator = Combustion Generator
+block.advanced_technology.coal_generator = Combustion Generator
+block.advanced_technology.coal_generator.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Turns fuel into energy at very low efficiency.{/on_key}
+
+recipe.advanced_technology.lathe_recipes = Lathe Slicing
+menu.advanced_technology.lathe = Electronic Lathe
+block.advanced_technology.lathe = Electronic Lathe
+block.advanced_technology.lathe.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to slice items into thin peices.{/on_key}
+
+recipe.advanced_technology.crusher_recipes = Crushing
+menu.advanced_technology.crusher = Crusher
+block.advanced_technology.crusher = Crusher
+block.advanced_technology.crusher.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to crush items.{/on_key}
+
+recipe.advanced_technology.alloy_smelter_recipes = Alloy Smelting
+menu.advanced_technology.alloy_smelter = Alloy Smelter
+block.advanced_technology.alloy_smelter = Alloy Smelter
+block.advanced_technology.alloy_smelter.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to smelt items. Smelts 2 items at once, allowing the processing of special recipes.{/on_key}
+
+menu.advanced_technology.smelter = Smelter
+block.advanced_technology.smelter = Smelter
+block.advanced_technology.smelter.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to smelt items. Slightly slower than a furnace, but doesn't consume fuel.{/on_key}
+
+menu.advanced_technology.research_node_1 = Research Node
+block.advanced_technology.research_node_1 = Research Node
+block.advanced_technology.research_node_1.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Generates research when powered.{/on_key}
+
+recipe.advanced_technology.machine_builder_recipes = Crafting - Machine Builder
+menu.advanced_technology.machine_builder = Machine Builder
+block.advanced_technology.machine_builder = Machine Builder
+block.advanced_technology.machine_builder.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Allows building more complex machines. Feed with research to unlock more powerful machines.{/on_key}
+
+menu.advanced_technology.battery_1 = Battery
+block.advanced_technology.battery_1 = Battery
+block.advanced_technology.battery_1.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Stores energy for future use.{/on_key}\nStored energy: {value:advanced_technology.battery.stored}
+
+
+research_chip.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Input into a machine builder to unlock recipes.{/on_key}
+research_chip.name = Research
+
+block.advanced_technology.machine_casing_base = Machine Casing Base
+block.advanced_technology.conductive_machine_casing_base = Conductive Machine Casing Base
+block.advanced_technology.sticky_machine_casing_base = Sticky Machine Casing Base
+block.advanced_technology.sticky_conductive_machine_casing_base = Sticky Conductive Machine Casing Base
+
+block.advanced_technology.machine_casing = Machine Casing
+block.advanced_technology.conductive_machine_casing = Conductive Machine Casing
+block.advanced_technology.sticky_machine_casing = Sticky Machine Casing
+block.advanced_technology.sticky_conductive_machine_casing = Sticky Conductive Machine Casing
+
+block.advanced_technology.cable = Cable
+
+
+
+item.advanced_technology.drill_tool_hand = Drill Level Hand
+item.advanced_technology.drill_tool_0 = Drill Level Wood
+item.advanced_technology.drill_tool_100 = Drill Level Stone
+item.advanced_technology.drill_tool_200 = Drill Level Iron
+item.advanced_technology.drill_tool_300 = Drill Level Diamond
+
+
+item.advanced_technology.silicon = Pure Silicon Blob
+item.advanced_technology.silicon_wafer = Pure Silicon Wafer
+item.advanced_technology.crushed_coal = Crushed Coal Dust
+item.advanced_technology.crushed_diamond = Crushed Diamond Dust
+item.advanced_technology.crushed_iron = Crushed Raw Iron Dust
+item.advanced_technology.crushed_gold = Crushed Raw Gold Dust
+item.advanced_technology.crushed_lithium = Crushed Raw Lithium Dust
+item.advanced_technology.crushed_nickel = Crushed Raw Nickel Dust
+item.advanced_technology.crushed_copper = Crushed Raw Copper Dust
+item.advanced_technology.copper_wire = Copper Wire
+item.advanced_technology.copper_plate = Copper Plate
+item.advanced_technology.iron_plate = Iron Plate
+item.advanced_technology.gold_plate = Gold Plate
+item.advanced_technology.nickel_plate = Nickel Plate
+item.advanced_technology.iron_wire_cutters = Wire Cutters
+item.advanced_technology.iron_hammer = Hammer
+
+
+block.advanced_technology.nickel_block = Nickel Block
+block.advanced_technology.lithium_block = Lithium Block
+item.advanced_technology.nickel_ingot = Nickel Ingot
+item.advanced_technology.lithium_ingot = Lithium Ingot
+item.advanced_technology.raw_nickel = Raw Nickel
+item.advanced_technology.raw_lithium = Raw Lithium
+
+block.base.limestone_lithium_ore = Lithium Ore
+block.base.limestone_nickel_ore = Nickel Ore
+shape.lithium_ore = {0} Lithium Ore
+shape.nickel_ore = {0} Nickel Ore
+
+
+
+block.advanced_technology.nickel_scaffholding = Nickel Scaffholding
+block.advanced_technology.nickel_scaffholding_catwalk = Nickel Scaffholding Catwalk
+block.advanced_technology.nickel_supported_catwalk = Nickel Supported Catwalk
+block.advanced_technology.nickel_catwalk = Nickel Catwalk
+block.advanced_technology.nickel_grate = Nickel Grate
+block.advanced_technology.nickel_catwalk_stairs = Nickel Catwalk Stairs
+block.advanced_technology.nickel_handrailing = Nickel Handrailing
+block.advanced_technology.nickel_handrailing_gate = Nickel Handrailing Gate
+block.advanced_technology.nickel_ladder = Nickel Ladder
+block.advanced_technology.nickel_bars = Nickel Bars
+
+block.advanced_technology.nickel_plate_block = Nickel Plate Block
+block.advanced_technology.nickel_plate_tiles = Nickel Plate Tiles
+block.advanced_technology.nickel_plate_small_tiles = Nickel Plate Small Tiles
+block.advanced_technology.nickel_plate_pillar = Nickel Plate Pillar
+block.advanced_technology.nickel_plate_chiseled = Nickel Plate Chiseled
+
+block.advanced_technology.white_cage_lamp_nickel = White Nickel Cage Lamp
+block.advanced_technology.white_cage_trigger_lamp_nickel = White Nickel Trigger Cage Lamp
+block.advanced_technology.yellow_cage_lamp_nickel = Yellow Nickel Cage Lamp
+block.advanced_technology.yellow_cage_trigger_lamp_nickel = Yellow Nickel Trigger Cage Lamp
+block.advanced_technology.orange_cage_lamp_nickel = Orange Nickel Cage Lamp
+block.advanced_technology.orange_cage_trigger_lamp_nickel = Orange Nickel Trigger Cage Lamp
+block.advanced_technology.pink_cage_lamp_nickel = Pink Nickel Cage Lamp
+block.advanced_technology.pink_cage_trigger_lamp_nickel = Pink Nickel Trigger Cage Lamp
+block.advanced_technology.purple_cage_lamp_nickel = Purple Nickel Cage Lamp
+block.advanced_technology.purple_cage_trigger_lamp_nickel = Purple Nickel Trigger Cage Lamp
+block.advanced_technology.blue_cage_lamp_nickel = Blue Nickel Cage Lamp
+block.advanced_technology.blue_cage_trigger_lamp_nickel = Blue Nickel Trigger Cage Lamp
+block.advanced_technology.light_blue_cage_lamp_nickel = Light Blue Nickel Cage Lamp
+block.advanced_technology.light_blue_cage_trigger_lamp_nickel = Light Blue Nickel Trigger Cage Lamp
+block.advanced_technology.green_cage_lamp_nickel = Green Nickel Cage Lamp
+block.advanced_technology.green_cage_trigger_lamp_nickel = Green Nickel Trigger Cage Lamp
+block.advanced_technology.red_cage_lamp_nickel = Red Nickel Cage Lamp
+block.advanced_technology.red_cage_trigger_lamp_nickel = Red Nickel Trigger Cage Lamp
+block.advanced_technology.magenta_cage_lamp_nickel = Magenta Nickel Cage Lamp
+block.advanced_technology.magenta_cage_trigger_lamp_nickel = Magenta Nickel Trigger Cage Lamp
+
+
+
+
+
+block.advanced_technology.iron_scaffholding = Iron Scaffholding
+block.advanced_technology.iron_scaffholding_catwalk = Iron Scaffholding Catwalk
+block.advanced_technology.iron_supported_catwalk = Iron Supported Catwalk
+block.advanced_technology.iron_catwalk = Iron Catwalk
+block.advanced_technology.iron_grate = Iron Grate
+block.advanced_technology.iron_catwalk_stairs = Iron Catwalk Stairs
+block.advanced_technology.iron_handrailing = Iron Handrailing
+block.advanced_technology.iron_handrailing_gate = Iron Handrailing Gate
+block.advanced_technology.iron_ladder = Iron Ladder
+block.advanced_technology.iron_bars = Iron Bars
+
+block.advanced_technology.iron_plate_block = Iron Plate Block
+block.advanced_technology.iron_plate_tiles = Iron Plate Tiles
+block.advanced_technology.iron_plate_small_tiles = Iron Plate Small Tiles
+block.advanced_technology.iron_plate_pillar = Iron Plate Pillar
+block.advanced_technology.iron_plate_chiseled = Iron Plate Chiseled
+
+block.advanced_technology.white_cage_lamp_iron = White Iron Cage Lamp
+block.advanced_technology.white_cage_trigger_lamp_iron = White Iron Trigger Cage Lamp
+block.advanced_technology.yellow_cage_lamp_iron = Yellow Iron Cage Lamp
+block.advanced_technology.yellow_cage_trigger_lamp_iron = Yellow Iron Trigger Cage Lamp
+block.advanced_technology.orange_cage_lamp_iron = Orange Iron Cage Lamp
+block.advanced_technology.orange_cage_trigger_lamp_iron = Orange Iron Trigger Cage Lamp
+block.advanced_technology.pink_cage_lamp_iron = Pink Iron Cage Lamp
+block.advanced_technology.pink_cage_trigger_lamp_iron = Pink Iron Trigger Cage Lamp
+block.advanced_technology.purple_cage_lamp_iron = Purple Iron Cage Lamp
+block.advanced_technology.purple_cage_trigger_lamp_iron = Purple Iron Trigger Cage Lamp
+block.advanced_technology.blue_cage_lamp_iron = Blue Iron Cage Lamp
+block.advanced_technology.blue_cage_trigger_lamp_iron = Blue Iron Trigger Cage Lamp
+block.advanced_technology.light_blue_cage_lamp_iron = Light Blue Iron Cage Lamp
+block.advanced_technology.light_blue_cage_trigger_lamp_iron = Light Blue Iron Trigger Cage Lamp
+block.advanced_technology.green_cage_lamp_iron = Green Iron Cage Lamp
+block.advanced_technology.green_cage_trigger_lamp_iron = Green Iron Trigger Cage Lamp
+block.advanced_technology.red_cage_lamp_iron = Red Iron Cage Lamp
+block.advanced_technology.red_cage_trigger_lamp_iron = Red Iron Trigger Cage Lamp
+block.advanced_technology.magenta_cage_lamp_iron = Magenta Iron Cage Lamp
+block.advanced_technology.magenta_cage_trigger_lamp_iron = Magenta Iron Trigger Cage Lamp
+
+
+
+
+
+block.advanced_technology.gold_scaffholding = Gold Scaffholding
+block.advanced_technology.gold_scaffholding_catwalk = Gold Scaffholding Catwalk
+block.advanced_technology.gold_supported_catwalk = Gold Supported Catwalk
+block.advanced_technology.gold_catwalk = Gold Catwalk
+block.advanced_technology.gold_grate = Gold Grate
+block.advanced_technology.gold_catwalk_stairs = Gold Catwalk Stairs
+block.advanced_technology.gold_handrailing = Gold Handrailing
+block.advanced_technology.gold_handrailing_gate = Gold Handrailing Gate
+block.advanced_technology.gold_ladder = Gold Ladder
+block.advanced_technology.gold_bars = Gold Bars
+
+block.advanced_technology.gold_plate_block = Gold Plate Block
+block.advanced_technology.gold_plate_tiles = Gold Plate Tiles
+block.advanced_technology.gold_plate_small_tiles = Gold Plate Small Tiles
+block.advanced_technology.gold_plate_pillar = Gold Plate Pillar
+block.advanced_technology.gold_plate_chiseled = Gold Plate Chiseled
+
+block.advanced_technology.white_cage_lamp_gold = White Gold Cage Lamp
+block.advanced_technology.white_cage_trigger_lamp_gold = White Gold Trigger Cage Lamp
+block.advanced_technology.yellow_cage_lamp_gold = Yellow Gold Cage Lamp
+block.advanced_technology.yellow_cage_trigger_lamp_gold = Yellow Gold Trigger Cage Lamp
+block.advanced_technology.orange_cage_lamp_gold = Orange Gold Cage Lamp
+block.advanced_technology.orange_cage_trigger_lamp_gold = Orange Gold Trigger Cage Lamp
+block.advanced_technology.pink_cage_lamp_gold = Pink Gold Cage Lamp
+block.advanced_technology.pink_cage_trigger_lamp_gold = Pink Gold Trigger Cage Lamp
+block.advanced_technology.purple_cage_lamp_gold = Purple Gold Cage Lamp
+block.advanced_technology.purple_cage_trigger_lamp_gold = Purple Gold Trigger Cage Lamp
+block.advanced_technology.blue_cage_lamp_gold = Blue Gold Cage Lamp
+block.advanced_technology.blue_cage_trigger_lamp_gold = Blue Gold Trigger Cage Lamp
+block.advanced_technology.light_blue_cage_lamp_gold = Light Blue Gold Cage Lamp
+block.advanced_technology.light_blue_cage_trigger_lamp_gold = Light Blue Gold Trigger Cage Lamp
+block.advanced_technology.green_cage_lamp_gold = Green Gold Cage Lamp
+block.advanced_technology.green_cage_trigger_lamp_gold = Green Gold Trigger Cage Lamp
+block.advanced_technology.red_cage_lamp_gold = Red Gold Cage Lamp
+block.advanced_technology.red_cage_trigger_lamp_gold = Red Gold Trigger Cage Lamp
+block.advanced_technology.magenta_cage_lamp_gold = Magenta Gold Cage Lamp
+block.advanced_technology.magenta_cage_trigger_lamp_gold = Magenta Gold Trigger Cage Lamp
+
+
+
+
+
+block.advanced_technology.diamond_scaffholding = Diamond Scaffholding
+block.advanced_technology.diamond_scaffholding_catwalk = Diamond Scaffholding Catwalk
+block.advanced_technology.diamond_supported_catwalk = Diamond Supported Catwalk
+block.advanced_technology.diamond_catwalk = Diamond Catwalk
+block.advanced_technology.diamond_grate = Diamond Grate
+block.advanced_technology.diamond_catwalk_stairs = Diamond Catwalk Stairs
+block.advanced_technology.diamond_handrailing = Diamond Handrailing
+block.advanced_technology.diamond_handrailing_gate = Diamond Handrailing Gate
+block.advanced_technology.diamond_ladder = Diamond Ladder
+block.advanced_technology.diamond_bars = Diamond Bars
+
+block.advanced_technology.diamond_plate_block = Diamond Plate Block
+block.advanced_technology.diamond_plate_tiles = Diamond Plate Tiles
+block.advanced_technology.diamond_plate_small_tiles = Diamond Plate Small Tiles
+block.advanced_technology.diamond_plate_pillar = Diamond Plate Pillar
+block.advanced_technology.diamond_plate_chiseled = Diamond Plate Chiseled
+
+block.advanced_technology.white_cage_lamp_diamond = White Diamond Cage Lamp
+block.advanced_technology.white_cage_trigger_lamp_diamond = White Diamond Trigger Cage Lamp
+block.advanced_technology.yellow_cage_lamp_diamond = Yellow Diamond Cage Lamp
+block.advanced_technology.yellow_cage_trigger_lamp_diamond = Yellow Diamond Trigger Cage Lamp
+block.advanced_technology.orange_cage_lamp_diamond = Orange Diamond Cage Lamp
+block.advanced_technology.orange_cage_trigger_lamp_diamond = Orange Diamond Trigger Cage Lamp
+block.advanced_technology.pink_cage_lamp_diamond = Pink Diamond Cage Lamp
+block.advanced_technology.pink_cage_trigger_lamp_diamond = Pink Diamond Trigger Cage Lamp
+block.advanced_technology.purple_cage_lamp_diamond = Purple Diamond Cage Lamp
+block.advanced_technology.purple_cage_trigger_lamp_diamond = Purple Diamond Trigger Cage Lamp
+block.advanced_technology.blue_cage_lamp_diamond = Blue Diamond Cage Lamp
+block.advanced_technology.blue_cage_trigger_lamp_diamond = Blue Diamond Trigger Cage Lamp
+block.advanced_technology.light_blue_cage_lamp_diamond = Light Blue Diamond Cage Lamp
+block.advanced_technology.light_blue_cage_trigger_lamp_diamond = Light Blue Diamond Trigger Cage Lamp
+block.advanced_technology.green_cage_lamp_diamond = Green Diamond Cage Lamp
+block.advanced_technology.green_cage_trigger_lamp_diamond = Green Diamond Trigger Cage Lamp
+block.advanced_technology.red_cage_lamp_diamond = Red Diamond Cage Lamp
+block.advanced_technology.red_cage_trigger_lamp_diamond = Red Diamond Trigger Cage Lamp
+block.advanced_technology.magenta_cage_lamp_diamond = Magenta Diamond Cage Lamp
+block.advanced_technology.magenta_cage_trigger_lamp_diamond = Magenta Diamond Trigger Cage Lamp
+
+
+
+
+
+block.advanced_technology.copper_scaffholding = Copper Scaffholding
+block.advanced_technology.copper_scaffholding_catwalk = Copper Scaffholding Catwalk
+block.advanced_technology.copper_supported_catwalk = Copper Supported Catwalk
+block.advanced_technology.copper_catwalk = Copper Catwalk
+block.advanced_technology.copper_grate = Copper Grate
+block.advanced_technology.copper_catwalk_stairs = Copper Catwalk Stairs
+block.advanced_technology.copper_handrailing = Copper Handrailing
+block.advanced_technology.copper_handrailing_gate = Copper Handrailing Gate
+block.advanced_technology.copper_ladder = Copper Ladder
+block.advanced_technology.copper_bars = Copper Bars
+
+block.advanced_technology.copper_plate_block = Copper Plate Block
+block.advanced_technology.copper_plate_tiles = Copper Plate Tiles
+block.advanced_technology.copper_plate_small_tiles = Copper Plate Small Tiles
+block.advanced_technology.copper_plate_pillar = Copper Plate Pillar
+block.advanced_technology.copper_plate_chiseled = Copper Plate Chiseled
+
+block.advanced_technology.white_cage_lamp_copper = White Copper Cage Lamp
+block.advanced_technology.white_cage_trigger_lamp_copper = White Copper Trigger Cage Lamp
+block.advanced_technology.yellow_cage_lamp_copper = Yellow Copper Cage Lamp
+block.advanced_technology.yellow_cage_trigger_lamp_copper = Yellow Copper Trigger Cage Lamp
+block.advanced_technology.orange_cage_lamp_copper = Orange Copper Cage Lamp
+block.advanced_technology.orange_cage_trigger_lamp_copper = Orange Copper Trigger Cage Lamp
+block.advanced_technology.pink_cage_lamp_copper = Pink Copper Cage Lamp
+block.advanced_technology.pink_cage_trigger_lamp_copper = Pink Copper Trigger Cage Lamp
+block.advanced_technology.purple_cage_lamp_copper = Purple Copper Cage Lamp
+block.advanced_technology.purple_cage_trigger_lamp_copper = Purple Copper Trigger Cage Lamp
+block.advanced_technology.blue_cage_lamp_copper = Blue Copper Cage Lamp
+block.advanced_technology.blue_cage_trigger_lamp_copper = Blue Copper Trigger Cage Lamp
+block.advanced_technology.light_blue_cage_lamp_copper = Light Blue Copper Cage Lamp
+block.advanced_technology.light_blue_cage_trigger_lamp_copper = Light Blue Copper Trigger Cage Lamp
+block.advanced_technology.green_cage_lamp_copper = Green Copper Cage Lamp
+block.advanced_technology.green_cage_trigger_lamp_copper = Green Copper Trigger Cage Lamp
+block.advanced_technology.red_cage_lamp_copper = Red Copper Cage Lamp
+block.advanced_technology.red_cage_trigger_lamp_copper = Red Copper Trigger Cage Lamp
+block.advanced_technology.magenta_cage_lamp_copper = Magenta Copper Cage Lamp
+block.advanced_technology.magenta_cage_trigger_lamp_copper = Magenta Copper Trigger Cage Lamp
+
+
+
+
+
+item.advanced_technology.research_chip_1 = {lang:research_chip.name} [1]
+item.advanced_technology.research_chip_1.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_2 = {lang:research_chip.name} [2]
+item.advanced_technology.research_chip_2.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_3 = {lang:research_chip.name} [3]
+item.advanced_technology.research_chip_3.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_4 = {lang:research_chip.name} [4]
+item.advanced_technology.research_chip_4.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_5 = {lang:research_chip.name} [5]
+item.advanced_technology.research_chip_5.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_6 = {lang:research_chip.name} [6]
+item.advanced_technology.research_chip_6.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_7 = {lang:research_chip.name} [7]
+item.advanced_technology.research_chip_7.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_8 = {lang:research_chip.name} [8]
+item.advanced_technology.research_chip_8.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_9 = {lang:research_chip.name} [9]
+item.advanced_technology.research_chip_9.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_10 = {lang:research_chip.name} [10]
+item.advanced_technology.research_chip_10.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_11 = {lang:research_chip.name} [11]
+item.advanced_technology.research_chip_11.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_12 = {lang:research_chip.name} [12]
+item.advanced_technology.research_chip_12.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_13 = {lang:research_chip.name} [13]
+item.advanced_technology.research_chip_13.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_14 = {lang:research_chip.name} [14]
+item.advanced_technology.research_chip_14.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_15 = {lang:research_chip.name} [15]
+item.advanced_technology.research_chip_15.tooltip = {lang:research_chip.tooltip}
+item.advanced_technology.research_chip_16 = {lang:research_chip.name} [16]
+item.advanced_technology.research_chip_16.tooltip = {lang:research_chip.tooltip}
+
+
+
+
+
+
+keytips.description.advanced_technology:coal_generator_broken = A broken machine that has overheated.
+keytips.description.advanced_technology:item_hopper = Picks up dropped items.
+keytips.description.advanced_technology:item_transporter = Moves items from storage blocks behind it, to storage blocks in-front of it.
+keytips.description.advanced_technology:chute = Transports items downwards. Will not pick up dropped items.
+keytips.description.advanced_technology:item_elevator = Transports items upwards. Will not pick up dropped items.
+keytips.flavor_text.advanced_technology:item_elevator = 'Also known as a lift.'
+keytips.description.advanced_technology:lathe = Slices items into thin peices.
+keytips.description.advanced_technology:drill = Mines blocks in front of it.
+keytips.flavor_text.advanced_technology:drill = 'This is only a drill.'
+keytips.description.advanced_technology:solar_panel = Generates energy when exposed to sunlight.
+keytips.description.advanced_technology:coal_generator = Turns fuel into energy at very low efficiency.
+keytips.description.advanced_technology:smelter = Smelts items. Slightly slower than a furnace, but doesn't consume fuel.
+keytips.description.advanced_technology:alloy_smelter = Smelts 2 items at once, allowing the processing of special recipes.
+keytips.description.advanced_technology:research_node_1 = Generates 1 research point every 60 seconds.
+keytips.description.advanced_technology:machine_builder = When fed with research, allows crafting more advanced machines.
+keytips.description.advanced_technology:battery_1 = Stores energy for later consumption.
+keytips.bottom_text.advanced_technology:battery_1 = Stored energy: {#f5fc2f}{value:advanced_technology.battery.stored}{color:default}
+keytips.description.advanced_technology:crusher = Crushes items into different items.
+keytips.description.advanced_technology:iron_wire_cutter = Cuts metal plates into wires.
+keytips.description.advanced_technology:iron_hammer = Flattens metal ingots into plates.
+keytips.flavor_text.advanced_technology:iron_hammer = 'This is NOT a drill!'

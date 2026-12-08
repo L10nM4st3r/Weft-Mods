@@ -1,0 +1,23 @@
+[package]
+name = "advanced_technology"
+version = "0.1.6"
+edition = "2024"
+
+[lib]
+# Mandatory
+crate-type = ["cdylib"]
+# Only if the library must be named differently from the package:
+# name = "examplemod"
+
+[dependencies]
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+lion_lib = { path = "../lion_lib" }
+keytips_api = { path = "../keytips/api" }
+advanced_technology_api = { path = "api" }
+
+
+[workspace]
+
+[profile.release]
+debug = "line-tables-only"

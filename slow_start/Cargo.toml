@@ -1,6 +1,6 @@
 [package]
 name = "slow_start"
-version = "0.1.5"
+version = "0.2.0"
 edition = "2024"
 
 [lib]
@@ -10,10 +10,11 @@ crate-type = ["cdylib"]
 # name = "examplemod"
 
 [dependencies]
-weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.11.6" }
-base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.11.6" }
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
 slow_start_api = { path = "./api" }
 lion_lib = { path = "../lion_lib" }
+keytips_api = { path = "../keytips/api" }
 
 
 [workspace]

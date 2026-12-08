@@ -1,5 +1,4 @@
-use base_api::FUEL;
-use base_api::tabs::FUNCTIONAL;
+use base_api::{components::FUEL, tabs::FUNCTIONAL};
 pub use slow_start_api::{CAMPFIRE_COOKED, CAMPFIRE_RECIPE, CAMPFIRE_STATE, CAMPFIRE_TIME, CampfireCooked, CampfireCooking, FIRE_STARTER};
 use weft_sdk::{damage_causes::FIRE, *};
 
@@ -8,7 +7,7 @@ pub static CAMPFIRE_MENU: Menu = Menu::named("campfire");
 static WATER_TAG: Tag = Tag::named("water");
 
 pub fn register(r: &mut Registry) {
-    r.entity_component(
+    r.instance_component(
         &CAMPFIRE_STATE,
         CampfireCooking { burn: 0, cook: 0, cook_max: 0, cooking_item: 0, was_lit: false, show_ash: false },
         component_flags::SAVE | component_flags::SYNC_MENU,
@@ -17,6 +16,7 @@ pub fn register(r: &mut Registry) {
 
     // Campfire
     r.block(&CAMPFIRE)
+        .tag("non_full_block")
         // Front towards the player; unlit and lit.
         .sound_group("base:block.wood")
         .texture("base:log_oak")
@@ -35,7 +35,8 @@ pub fn register(r: &mut Registry) {
             if p.is("lit", "true") { s.model_file("campfire_full_lit").light_rgb(13, 11, 8) } else { s }
         })
         .tab(&FUNCTIONAL)
-        .entity(|e| e.attach(&CAMPFIRE_STATE).inventory(3))
+        .attach(&CAMPFIRE_STATE)
+        .inventory(3)
         .opens(&CAMPFIRE_MENU);
 
     r.menu(&CAMPFIRE_MENU)
@@ -72,8 +73,8 @@ pub fn register(r: &mut Registry) {
 /// `ticks` of one furnace at once (its area was unloaded, the time jumped): it smelts while
 /// input, room and fuel last, lighting fuel as it goes, then the fire burns down and the
 /// progress cools, as tick by tick.
-fn catch_up(w: &World, id: u64, s: &mut CampfireCooking, ticks: u32) {
-    let inv = w.inventory(id);
+fn catch_up(w: &World, owner: Holder, s: &mut CampfireCooking, ticks: u32) {
+    let inv = w.inventory(owner);
     let (input_slot, fuel_slot, output_slot) = (inv.group("input"), inv.group("fuel"), inv.group("output"));
     let (input, fuel, output) = (input_slot.get(0), fuel_slot.get(0), output_slot.get(0));
     let mut idle = ticks as u64;
@@ -81,7 +82,7 @@ fn catch_up(w: &World, id: u64, s: &mut CampfireCooking, ticks: u32) {
         .then(|| recipe_process(&CAMPFIRE_RECIPE, input.item))
         .flatten()
     {
-        let q = abi::Query { entity: id, item: input.item, ..query() };
+        let q = abi::Query { entity: owner.entity, item: input.item, ..query() };
         s.cook_max = w
             .chain_compute(&CAMPFIRE_TIME, time as f64, &q)
             .round()
@@ -107,7 +108,7 @@ fn catch_up(w: &World, id: u64, s: &mut CampfireCooking, ticks: u32) {
             input_slot.set(0, input.shrink(done));
             output_slot.set(0, output.merged(out, done));
             for _ in 0..done {
-                w.emit(&CAMPFIRE_COOKED, CampfireCooked { campfire: id, input: input.item, output: out });
+                w.emit(&CAMPFIRE_COOKED, CampfireCooked { campfire: owner.entity, input: input.item, output: out });
             }
         }
         idle -= worked;
@@ -119,19 +120,17 @@ fn catch_up(w: &World, id: u64, s: &mut CampfireCooking, ticks: u32) {
 /// Every furnace of a region at once, through its state (a system: no host call to reach it).
 fn tick_furnaces(b: &mut SystemBatch<CampfireCooking>) {
     let w = b.world();
-    for (id, s, ticks) in b.iter_mut() {
-        let Some(st) = w.entity(id) else { continue };
+    for (owner, s, ticks) in b.iter_mut() {
+        let pos = w.block_location(owner.entity).unwrap();
         if ticks > 1 {
             let was_lit = s.burn > 0;
-            catch_up(&w, id, s, ticks);
-            let pos = st.block_pos();
+            catch_up(&w, owner, s, ticks);
             if (s.burn > 0) != was_lit && CAMPFIRE.is(w.block(pos)) {
                 w.prop_set(pos, "lit", if s.burn > 0 { "true" } else { "false" });
             }
             continue;
         }
-        let pos = st.block_pos();
-        let inv = w.inventory(id);
+        let inv = w.inventory(owner);
         let (input_slot, fuel_slot, output_slot) = (inv.group("input"), inv.group("fuel"), inv.group("output"));
         let (input, fuel, output) = (input_slot.get(0), fuel_slot.get(0), output_slot.get(0));
         let was_lit = s.burn > 0;
@@ -180,7 +179,7 @@ fn tick_furnaces(b: &mut SystemBatch<CampfireCooking>) {
         }
         if s.burn > 0 && fits {
             let (out, time) = recipe.unwrap();
-            let q = abi::Query { entity: id, item: input.item, ..query() };
+            let q = abi::Query { entity: owner.entity, item: input.item, ..query() };
             s.cook_max = w
                 .chain_compute(&CAMPFIRE_TIME, time as f64, &q)
                 .round()
@@ -193,7 +192,7 @@ fn tick_furnaces(b: &mut SystemBatch<CampfireCooking>) {
                 s.cook = 0;
                 input_slot.set(0, input.shrink(1));
                 output_slot.set(0, output.merged(out, 1));
-                w.emit(&CAMPFIRE_COOKED, CampfireCooked { campfire: id, input: input.item, output: out });
+                w.emit(&CAMPFIRE_COOKED, CampfireCooked { campfire: owner.entity, input: input.item, output: out });
             }
         } else if s.burn > 0 {
             // Modern's: burning with nothing it can do starts over; out of fuel it cools down.

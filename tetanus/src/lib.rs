@@ -1,5 +1,5 @@
 //use base_api::{FOOD, HUNGER};
-use base_api::{CRAFTING, FLATLANDS, OVERWORLD, tabs::TOOLS};
+use base_api::{dimensions::FLATLANDS, dimensions::OVERWORLD, recipes::CRAFTING, tabs::TOOLS};
 use tetanus_api::{
     CANTEEN, CANTEEN_OTHER, Canteen, DRINK, TEMPERATURE, TETANUS_BIOME, TETANUS_BLOCK_LIQUID, TETANUS_DIMENSION, THIRST, Temperature,
     TetanusBiome, TetanusBlockLiquid, TetanusDimension, Thirst, get_block_temperature,
@@ -83,27 +83,32 @@ fn init(r: &mut Registry) {
     ////////////////////////////////////////////////////////
     // Damage types
     r.damage_cause(&DEHYDRATE)
+        .bypasses_blocking()
         .bypasses_armor()
         .ignores_cooldown()
         .no_knockback()
         .death_message("death.tetanus.dehydrate");
     r.damage_cause(&HEAT_EXHAUSTION)
+        .bypasses_blocking()
         .bypasses_armor()
         .ignores_cooldown()
         .no_knockback()
         .death_message("death.tetanus.heat_exhaustion");
     r.damage_cause(&INCINERATED)
+        .bypasses_blocking()
         .bypasses_armor()
         .burning()
         .ignores_cooldown()
         .no_knockback()
         .death_message("death.tetanus.incinerated");
     r.damage_cause(&MELTED)
+        .bypasses_blocking()
         .bypasses_armor()
         .ignores_cooldown()
         .no_knockback()
         .death_message("death.tetanus.melted");
     r.damage_cause(&HYPOTHERMIA)
+        .bypasses_blocking()
         .bypasses_armor()
         .ignores_cooldown()
         .no_knockback()
@@ -111,15 +116,15 @@ fn init(r: &mut Registry) {
 
     ////////////////////////////////////////////////////////
     // Liquids
-    //     r.edit_pattern::<kind::Block>("#water").set(
-    //         &TETANUS_BLOCK_LIQUID,
-    //         TetanusBlockLiquid { temperature: -10.0, max_temperature: f32::MAX, min_temperature: -f32::MAX, temperature_limits_forced: false },
-    //     );
-    //
-    //     r.edit_pattern::<kind::Block>("#lava").set(
-    //         &TETANUS_BLOCK_LIQUID,
-    //         TetanusBlockLiquid { temperature: 180.0, max_temperature: f32::MAX, min_temperature: 180.0, temperature_limits_forced: true },
-    //     );
+    r.edit_pattern::<kind::Block>("#water").set(
+        &TETANUS_BLOCK_LIQUID,
+        TetanusBlockLiquid { temperature: -10.0, max_temperature: f32::MAX, min_temperature: -f32::MAX, temperature_limits_forced: false },
+    );
+
+    r.edit_pattern::<kind::Block>("#lava").set(
+        &TETANUS_BLOCK_LIQUID,
+        TetanusBlockLiquid { temperature: 180.0, max_temperature: f32::MAX, min_temperature: 180.0, temperature_limits_forced: true },
+    );
 
     ////////////////////////////////////////////////////////
     // Armour
@@ -227,14 +232,7 @@ fn init(r: &mut Registry) {
     // Components
     r.entity_component(
         &TEMPERATURE,
-        Temperature {
-            body_temperature: 20.0,
-            environmental_temperature: 0.0,
-            update_tick: 255,
-            arrow_frame: 0,
-            arrow_direction: 0,
-            overlay_frame: 0,
-        },
+        Temperature { body_temperature: 20.0, environmental_temperature: 0.0, arrow_frame: 0, arrow_direction: 0, overlay_frame: 0 },
         component_flags::SAVE | component_flags::SYNC_OWNER,
     );
     r.entity_component(
@@ -271,6 +269,7 @@ fn init(r: &mut Registry) {
     r.edit::<kind::Entity>(&PLAYER)
         .attach(&THIRST)
         .attach(&TEMPERATURE)
+        //.modifier(Modifier::add(&attribute::STEP_HEIGHT, 0.5))
         .modifier(Modifier::add(&attribute::CAN_SPRINT, -1.0).when(&THIRSTY))
         .modifier(Modifier::add(&attribute::CAN_SPRINT, -1.0).when(&COLD))
         .modifier(Modifier::add(&attribute::MOVEMENT_SPEED, -0.3).when(&COLD));
@@ -292,7 +291,6 @@ fn init(r: &mut Registry) {
                 return;
             }
 
-            //ui.component_of(ui.player(), &TEMPERATURE)
             let Some(temperature) = ui.component(&TEMPERATURE) else { return };
 
             let environmental_temperature: &str;
@@ -349,7 +347,7 @@ fn init(r: &mut Registry) {
                 if h.thirst <= 6.0 {
                     2.0
                 } else {
-                    0.5
+                    0.3
                 }
             }
             _ => 0.0,
@@ -423,6 +421,10 @@ fn tire(w: &World, player: u64, amount: f32) {
 }
 
 fn tick_players(w: &World) {
+    if w.game_time() % 2 > 0 {
+        return;
+    }
+
     for id in w.players() {
         let Some(st) = w.entity(id) else { continue };
 
@@ -485,22 +487,21 @@ fn tick_player_thirst(w: &World, id: u64, st: EntityState) {
 
 fn tick_player_temperature(w: &World, id: u64, st: EntityState) {
     let Some(temperature) = w.component_mut(id, &TEMPERATURE) else { return };
-    temperature.update_tick += 1;
+    if w.game_time() % TEMPERATURE_UPDATE_FREQUENCY.get() as u64 > 0 {
+        return;
+    }
 
-    if temperature.update_tick >= TEMPERATURE_UPDATE_FREQUENCY.get() as u16 {
-        temperature.update_tick = 0;
+    temperature.environmental_temperature =
+        get_block_temperature(w, BlockPos { x: st.pos.x as i32, y: st.pos.y as i32, z: st.pos.z as i32 });
+
+    temperature.environmental_temperature += w.attribute(id, &ATTRIBUTE_BASE_TEMPERATURE) as f32;
+    if temperature.environmental_temperature > 26.0 {
         temperature.environmental_temperature =
-            get_block_temperature(w, BlockPos { x: st.pos.x as i32, y: st.pos.y as i32, z: st.pos.z as i32 });
-
-        temperature.environmental_temperature += w.attribute(id, &ATTRIBUTE_BASE_TEMPERATURE) as f32;
-        if temperature.environmental_temperature > 26.0 {
-            temperature.environmental_temperature =
-                (temperature.environmental_temperature - w.attribute(id, &ATTRIBUTE_HEAT_RESISTANCE) as f32).clamp(26.0, f32::MAX);
-        }
-        if temperature.environmental_temperature < 16.0 {
-            temperature.environmental_temperature =
-                (temperature.environmental_temperature + w.attribute(id, &ATTRIBUTE_COLD_RESISTANCE) as f32).clamp(f32::MIN, 16.0);
-        }
+            (temperature.environmental_temperature - w.attribute(id, &ATTRIBUTE_HEAT_RESISTANCE) as f32).clamp(26.0, f32::MAX);
+    }
+    if temperature.environmental_temperature < 16.0 {
+        temperature.environmental_temperature =
+            (temperature.environmental_temperature + w.attribute(id, &ATTRIBUTE_COLD_RESISTANCE) as f32).clamp(f32::MIN, 16.0);
     }
 
     let temperature_rate = (w.attribute(id, &TEMPERATURE_RATE) as f32).clamp(0.00001, f32::MAX);

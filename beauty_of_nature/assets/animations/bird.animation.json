@@ -1,0 +1,202 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.base": {
+			"loop": true,
+   "override_previous_animation": true,
+			"bones": {
+				"body": {
+					"rotation": [-32.5, 0, 0],
+					"position": [0, 2.5, 0]
+				},
+				"tail": {
+					"rotation": [35, 0, 0]
+				},
+				"leg_left": {
+					"rotation": [32.5, 0, 0]
+				},
+				"leg_right": {
+					"rotation": [32.5, 0, 0]
+				},
+				"head": {
+					"rotation": [-47.5, 0, 0]
+				}
+			}
+		},
+		"animation.bird.base": {
+			"loop": true,
+   "override_previous_animation": true,
+			"bones": {
+				"body": {
+					"rotation": [-32.5, 0, 0],
+					"position": [0, 2.5, 0]
+				},
+				"tail": {
+					"rotation": [35, 0, 0]
+				},
+				"leg_left": {
+					"rotation": [32.5, 0, 0]
+				},
+				"leg_right": {
+					"rotation": [32.5, 0, 0]
+				},
+				"head": {
+					"rotation": [-47.5, 0, 0]
+				}
+			}
+		},
+		"animation.bird.glide": {
+			"loop": true,
+			"animation_length": 1,
+   "override_previous_animation": true,
+			"bones": {
+				"body": {
+					"rotation": {
+						"0.0": [-2.5, 0, 0],
+						"0.5": [0, 0, 0],
+						"1.0": [-2.5, 0, 0]
+					},
+					"position": [0, 2.5, 0]
+				},
+				"tail": {
+					"rotation": {
+						"0.0": [10, 0, 0],
+						"0.5": [5, 0, 0],
+						"1.0": [10, 0, 0]
+					}
+				},
+				"leg_left": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.5": [37.5, 0, 0],
+						"1.0": [32.5, 0, 0]
+					}
+				},
+				"leg_right": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.5": [37.5, 0, 0],
+						"1.0": [32.5, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [-20, 0, 0],
+						"0.5": [-35, 0, 0],
+						"1.0": [-20, 0, 0]
+					}
+				},
+				"wing_right": {
+					"rotation": {
+						"0.0": [0, 0, 80],
+						"0.5": [0, 0, 75],
+						"1.0": [0, 0, 80]
+					}
+				},
+				"wing_left": {
+					"rotation": {
+						"0.0": [0, 0, -80],
+						"0.5": [0, 0, -75],
+						"1.0": [0, 0, -80]
+					}
+				}
+			}
+		},
+		"animation.bird.walk": {
+			"loop": true,
+   "override_previous_animation": true,
+			"animation_length": 0.5,
+			"bones": {
+				"body": {
+					"rotation": [-32.5, 0, 0],
+					"position": [0, 2.5, 0]
+				},
+				"tail": {
+					"rotation": [35, 0, 0]
+				},
+				"leg_left": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.125": [60, 0, 0],
+						"0.375": [0, 0, 0],
+						"0.5": [32.5, 0, 0]
+					}
+				},
+				"leg_right": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.125": [0, 0, 0],
+						"0.375": [60, 0, 0],
+						"0.5": [32.5, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": [-47.5, 0, 0]
+				}
+			}
+		},
+		"animation.bird.fly": {
+			"loop": true,
+   "override_previous_animation": true,
+			"animation_length": 1,
+			"bones": {
+				"body": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"0.25": [-2.5, 0, 0],
+						"0.5": [2.5, 0, 0],
+						"0.75": [-2.5, 0, 0],
+						"1.0": [0, 0, 0]
+					},
+					"position": [0, 2.5, 0]
+				},
+				"tail": {
+					"rotation": {
+						"0.0": [10, 0, 0],
+						"0.5": [0, 0, 0],
+						"1.0": [10, 0, 0]
+					}
+				},
+				"leg_left": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.5": [42.5, 0, 0],
+						"1.0": [32.5, 0, 0]
+					}
+				},
+				"leg_right": {
+					"rotation": {
+						"0.0": [32.5, 0, 0],
+						"0.5": [42.5, 0, 0],
+						"1.0": [32.5, 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": [-20, 0, 0],
+						"0.5": [-25, 0, 0],
+						"1.0": [-20, 0, 0]
+					}
+				},
+				"wing_right": {
+					"rotation": {
+						"0.0": [0, 0, 55],
+						"0.25": [0, 0, 105],
+						"0.5": [0, 0, 50],
+						"0.75": [0, 0, 105],
+						"1.0": [0, 0, 55]
+					}
+				},
+				"wing_left": {
+					"rotation": {
+						"0.0": [0, 0, -55],
+						"0.25": [0, 0, -105],
+						"0.5": [0, 0, -50],
+						"0.75": [0, 0, -105],
+						"1.0": [0, 0, -55]
+					}
+				}
+			}
+		}
+	}
+}

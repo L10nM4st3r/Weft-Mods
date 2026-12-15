@@ -5,7 +5,7 @@
 		"1": "base:block/chest_side",
 		"2": "base:block/chest_front",
 		"3": "base:block/chest_inside",
-		"4": "advanced_technology:block/iron_plate"
+		"4": "advanced_technology:block/iron_plate_block"
 	},
 	"elements": [
 		{

@@ -4,9 +4,10 @@ version = "0.1.1"
 edition = "2024"
 
 [dependencies]
-weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
-base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
-lion_lib = { path = "lion_lib" }
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
+lion_lib_api = { path = "lion_lib/api" }
+advanced_technology_api = { path = "advanced_technology/api" }
 slow_start_api = { path = "slow_start/api" }
 keytips_api = { path = "keytips/api" }
 tetanus_api = { path = "tetanus/api" }

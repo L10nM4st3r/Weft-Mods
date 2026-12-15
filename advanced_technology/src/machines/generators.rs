@@ -6,8 +6,8 @@ pub static COAL_GENERATOR: Block = Block::named("coal_generator");
 pub static COAL_GENERATOR_BROKEN: Block = Block::named("coal_generator_broken");
 pub static COAL_GENERATOR_MENU: Menu = Menu::named("coal_generator");
 
-static MACHINE_HUM: Sound = Sound::named("machine.hum");
-static GENERATOR_BREAK_DOWN: Sound = Sound::named("machine.generator_break_down");
+pub static MACHINE_HUM: Sound = Sound::named("machine.hum");
+pub static GENERATOR_BREAK_DOWN: Sound = Sound::named("machine.generator_break_down");
 
 pub fn register(r: &mut Registry) {
     ////////////////////////////////////////////
@@ -47,13 +47,16 @@ pub fn register(r: &mut Registry) {
             if lit { s.light_rgb(13, 11, 8) } else { s }
         })
         .attach(&COAL_GENERATOR_COMPONENT)
-        .attach_with(&MACHINE_COMPONENT, Machine { heat: 0, heat_tolerance: 512, environment_temp: i32::MAX })
         .attach_with(&ENERGY, Energy { stored: 0, capacity: TIER_1_MAX_ENERGY_CAPACITY_MACHINE, max_in: 0, max_out: 64 })
+        .tag("heat_conductive")
+        .attach_with(&HEAT_STORAGE, weft_sdk::resource::Storage { stored: 0, capacity: 1000, max_in: 50, max_out: 50 })
+        .attach_with(&ENVIRONMENT_TEMP, i64::MAX)
         .inventory(1)
         .opens(&COAL_GENERATOR_MENU);
     r.block(&COAL_GENERATOR_BROKEN)
         .tag("machine")
         .tag("conductor")
+        .tag("heat_conductive")
         .texture("machine_level_1_broken")
         .sides("combustion_generator_broken")
         .hardness(3.0)
@@ -95,6 +98,6 @@ fn tick_coal_generator(b: &mut SystemBatch<CoalGenerator>) {
         if lit != was_lit && COAL_GENERATOR.is(w.block(pos)) {
             w.prop_set(pos, "lit", if lit { "true" } else { "false" });
         }
-        process_heat(w, owner, &GENERATOR_BREAK_DOWN, COAL_GENERATOR_BROKEN.id());
+        process_heat_no_cooling(w, owner, &GENERATOR_BREAK_DOWN, COAL_GENERATOR_BROKEN.id());
     }
 }

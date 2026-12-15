@@ -1,0 +1,4 @@
+method = compact
+tiles = 0-4
+inner_seams = true
+blocks = beauty_of_nature:smooth_dense_rock

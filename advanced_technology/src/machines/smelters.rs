@@ -2,11 +2,16 @@ use advanced_technology_api::*;
 use base_api::recipes::SMELTING;
 use weft_sdk::*;
 
+use crate::machines::generators::GENERATOR_BREAK_DOWN;
+
 pub static SMELTER: Block = Block::named("smelter");
 pub static SMELTER_MENU: Menu = Menu::named("smelter");
 
 pub static ALLOY_SMELTER: Block = Block::named("alloy_smelter");
 pub static ALLOY_SMELTER_MENU: Menu = Menu::named("alloy_smelter");
+
+pub static SMELTER_BROKEN: Block = Block::named("smelter_broken");
+pub static ALLOY_SMELTER_BROKEN: Block = Block::named("alloy_smelter_broken");
 
 pub fn register(r: &mut Registry) {
     r.instance_component(
@@ -27,6 +32,7 @@ pub fn register(r: &mut Registry) {
         .sound_group("metal")
         .tag("machine")
         .tag("conductor")
+        .tag("heat_producer")
         .texture("machine_level_1_conductive")
         .sides("machine_smelter_side")
         .front("machine_smelter")
@@ -42,9 +48,23 @@ pub fn register(r: &mut Registry) {
         })
         .attach_with(&SMELTER_COMPONENT, SmelterComponent { cook: 0, cook_max: 0, cook_speed: 1.2, consumes: 16, lit: false })
         .attach_with(&ENERGY, Energy { stored: 0, capacity: TIER_1_MAX_ENERGY_CAPACITY_MACHINE, max_in: 32, max_out: 0 })
+        .tag("heat_conductive")
+        .attach_with(&HEAT_STORAGE, weft_sdk::resource::Storage { stored: 0, capacity: 1000, max_in: 50, max_out: 50 })
+        .attach_with(&ENVIRONMENT_TEMP, i64::MAX)
         .inventory(2)
         .opens(&SMELTER_MENU);
     create_smelter_menu(r.menu(&SMELTER_MENU));
+
+    r.block(&SMELTER_BROKEN)
+        .tag("heat_conductive")
+        .sound_group("metal")
+        .tag("machine")
+        .texture("machine_level_1_broken")
+        .sides("machine_smelter_side_broken")
+        .front("machine_smelter_broken")
+        .hardness(3.0)
+        .mined_by("pickaxe", 0)
+        .facing(Facings::HORIZONTAL, Toward::Player);
 
     r.block(&ALLOY_SMELTER)
         .sound_group("metal")
@@ -65,8 +85,22 @@ pub fn register(r: &mut Registry) {
         })
         .attach_with(&ALLOY_SMELTER_COMPONENT, AlloySmelterComponent { cook: 0, cook_max: 0, cook_speed: 1.5, consumes: 32, lit: false })
         .attach_with(&ENERGY, Energy { stored: 0, capacity: TIER_1_MAX_ENERGY_CAPACITY_MACHINE, max_in: 32, max_out: 0 })
+        .tag("heat_conductive")
+        .attach_with(&HEAT_STORAGE, weft_sdk::resource::Storage { stored: 0, capacity: 1000, max_in: 50, max_out: 50 })
+        .attach_with(&ENVIRONMENT_TEMP, i64::MAX)
         .inventory(3)
         .opens(&ALLOY_SMELTER_MENU);
+
+    r.block(&ALLOY_SMELTER_BROKEN)
+        .tag("heat_conductive")
+        .sound_group("metal")
+        .tag("machine")
+        .texture("machine_level_1_broken")
+        .sides("machine_smelter_side_broken")
+        .front("alloy_smelter_broken")
+        .hardness(3.0)
+        .mined_by("pickaxe", 0)
+        .facing(Facings::HORIZONTAL, Toward::Player);
     create_alloy_smelter_menu(r.menu(&ALLOY_SMELTER_MENU));
 }
 
@@ -105,11 +139,10 @@ fn tick_smelter(b: &mut SystemBatch<SmelterComponent>) {
 
         let stay_lit;
         if s.cook >= s.cook_max {
+            stay_lit = input.count > 1;
             s.cook = 0;
             input_slot.set(0, input.shrink(1));
             output_slot.set(0, output.merged(out, 1));
-
-            stay_lit = true;
         } else {
             stay_lit = false;
         }
@@ -119,6 +152,11 @@ fn tick_smelter(b: &mut SystemBatch<SmelterComponent>) {
             let pos = w.block_location(owner.entity).unwrap();
             w.prop_set(pos, "lit", if lit { "true" } else { "false" });
         }
+
+        if lit {
+            add_heat(w, owner, 4);
+        }
+        process_heat(w, owner, &GENERATOR_BREAK_DOWN, SMELTER_BROKEN.id());
     }
 }
 
@@ -149,14 +187,16 @@ fn tick_alloy_smelter(b: &mut SystemBatch<AlloySmelterComponent>) {
         s.cook_max = ((500.0 * s.cook_speed) as u32).max(1);
         s.cook += 1;
 
-        let stay_lit;
+        let mut stay_lit;
         if s.cook >= s.cook_max {
             s.cook = 0;
+            stay_lit = true;
             for slot in 0..input_slot.len() {
-                input_slot.set(slot, input_slot.get(slot).shrink(1));
+                let slot_item = input_slot.get(slot);
+                stay_lit = slot_item.count > 1 || !stay_lit;
+                input_slot.set(slot, slot_item.shrink(1));
             }
             output_slot.set(0, output.merged(out, 1));
-            stay_lit = true;
         } else {
             stay_lit = false;
         }
@@ -166,5 +206,10 @@ fn tick_alloy_smelter(b: &mut SystemBatch<AlloySmelterComponent>) {
             let pos = w.block_location(owner.entity).unwrap();
             w.prop_set(pos, "lit", if lit { "true" } else { "false" });
         }
+
+        if lit {
+            add_heat(w, owner, 4);
+        }
+        process_heat(w, owner, &GENERATOR_BREAK_DOWN, ALLOY_SMELTER_BROKEN.id());
     }
 }

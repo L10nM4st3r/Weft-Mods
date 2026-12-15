@@ -14,6 +14,7 @@ block.beauty_of_nature.cobbled_slate_wall = Cobbled Slate Wall
 block.beauty_of_nature.mossy_cobbled_slate_wall = Mossy Cobbled Slate Wall
 
 
+
 block.beauty_of_nature.dense_rock = Dense Rock
 block.beauty_of_nature.cobbled_dense_rock = Cobbled Dense Rock
 block.beauty_of_nature.mossy_cobbled_dense_rock = Mossy Cobbled Dense Rock
@@ -36,6 +37,36 @@ block.beauty_of_nature.mossy_dense_rock_tiles_wall = Mossy Dense Rock Tiles Wall
 block.beauty_of_nature.dense_rock_bricks_wall = Dense Rock Bricks Wall
 block.beauty_of_nature.cracked_dense_rock_bricks_wall = Cracked Dense Rock Bricks Wall
 block.beauty_of_nature.mossy_dense_rock_bricks_wall = Mossy Dense Rock Bricks Wall
+
+
+
+block.beauty_of_nature.super_dense_rock = Super Dense Rock
+block.beauty_of_nature.cobbled_super_dense_rock = Cobbled Super Dense Rock
+block.beauty_of_nature.mossy_cobbled_super_dense_rock = Mossy Cobbled Super Dense Rock
+block.beauty_of_nature.smooth_super_dense_rock = Smooth Super Dense Rock
+block.beauty_of_nature.super_dense_rock_tiles = Super Dense Rock Tiles
+block.beauty_of_nature.cracked_super_dense_rock_tiles = Cracked Super Dense Rock Tiles
+block.beauty_of_nature.mossy_super_dense_rock_tiles = Mossy Super Dense Rock Tiles
+block.beauty_of_nature.super_dense_rock_bricks = Super Dense Rock Bricks
+block.beauty_of_nature.cracked_super_dense_rock_bricks = Cracked Super Dense Rock Bricks
+block.beauty_of_nature.mossy_super_dense_rock_bricks = Mossy Super Dense Rock Bricks
+block.beauty_of_nature.super_dense_rock_pillar = Super Dense Rock Pillar
+
+block.beauty_of_nature.super_dense_rock_wall = Super Dense Rock Wall
+block.beauty_of_nature.cobbled_super_dense_rock_wall = Cobbled Super Dense Rock Wall
+block.beauty_of_nature.mossy_cobbled_super_dense_rock_wall = Mossy Cobbled Super Dense Rock Wall
+block.beauty_of_nature.smooth_super_dense_rock_wall = Smooth Super Dense Rock Wall
+block.beauty_of_nature.super_dense_rock_tiles_wall = Super Dense Rock Tiles Wall
+block.beauty_of_nature.cracked_super_dense_rock_tiles_wall = Cracked Super Dense Rock Tiles Wall
+block.beauty_of_nature.mossy_super_dense_rock_tiles_wall = Mossy Super Dense Rock Tiles Wall
+block.beauty_of_nature.super_dense_rock_bricks_wall = Super Dense Rock Bricks Wall
+block.beauty_of_nature.cracked_super_dense_rock_bricks_wall = Cracked Super Dense Rock Bricks Wall
+block.beauty_of_nature.mossy_super_dense_rock_bricks_wall = Mossy Super Dense Rock Bricks Wall
+
+block.beauty_of_nature.ultra_dense_rock = Ultra Dense Rock
+block.beauty_of_nature.cobbled_ultra_dense_rock = Cobbled Ultra Dense Rock
+block.beauty_of_nature.mossy_cobbled_ultra_dense_rock = Mossy Cobbled Ultra Dense Rock
+
 
 block.beauty_of_nature.mushroom_block_inner = Mushroom Block Inner
 block.beauty_of_nature.mushroom_stem = Mushroom Stem
@@ -61,6 +92,9 @@ block.beauty_of_nature.core_alloy.tooltip = {on_key:!core:sneak}{lang:tooltip.mo
 block.beauty_of_nature.wild_carrot = Wild Carrot
 block.beauty_of_nature.wild_potato = Wild Potato
 block.beauty_of_nature.wild_onion = Wild Onion
+block.beauty_of_nature.carrot_crop = {lang:item.beauty_of_nature.carrot}
+block.beauty_of_nature.potato_crop = {lang:item.beauty_of_nature.potato}
+block.beauty_of_nature.onion_crop = {lang:item.beauty_of_nature.onion}
 item.beauty_of_nature.carrot = Carrot
 item.beauty_of_nature.potato = Potato
 item.beauty_of_nature.onion = Onion
@@ -86,3 +120,11 @@ shape.white_mycelium = White {0} Mycelium
 block.base.dirt_white_mycelium = White Mycelium
 shape.glowing_blue_mycelium = Glowing {0} Mycelium
 block.base.dirt_glowing_blue_mycelium = Glowing Mycelium
+
+
+
+shape.ore_coal = {0} Coal Ore
+shape.ore_iron = {0} Iron Ore
+shape.ore_gold = {0} Gold Ore
+shape.ore_diamond = {0} Diamond Ore
+shape.ore_redstone = {0} Redstone Ore

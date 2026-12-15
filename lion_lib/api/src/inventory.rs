@@ -114,3 +114,19 @@ pub fn try_to_put_in_slot(w: &World, entity: u64, stack: ItemStack, group: &Slot
     }
     0
 }
+
+///
+pub fn block_has_inventory_space(w: &World, pos: BlockPos) -> bool {
+    let inv = w.inventory(pos);
+    inv.len() > 0 && is_inventory_empty(&inv)
+}
+
+/// Returns `true` if the inventory is empty (all slots have no items).
+pub fn is_inventory_empty(inv: &Inventory) -> bool {
+    for i in 0..inv.len() {
+        if inv.get(i).item > 0 {
+            return false;
+        }
+    }
+    true
+}

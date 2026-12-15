@@ -1,6 +1,8 @@
 use weft_sdk::*;
 
+mod coolers;
 mod drills;
+//mod fluid_tanks;
 mod generators;
 mod item_converters;
 mod item_movers;
@@ -16,4 +18,6 @@ pub fn register(r: &mut Registry) {
     research::register(r);
     smelters::register(r);
     solar_panels::register(r);
+    coolers::register(r);
+    //fluid_tanks::register(r);
 }

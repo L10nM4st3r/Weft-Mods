@@ -3,13 +3,13 @@ use base_api::{
     recipes::CRAFTING,
     tabs::{BUILDING, COLORED, FUNCTIONAL},
 };
-use weft_sdk::*;
+use weft_sdk::{abi::block_flags, *};
 
 pub static CATWALK_PLACEABLE_TAG: Tag = Tag::named("catwalk_placeable");
 pub static CATWALK_STAIR_PLACEABLE_TAG: Tag = Tag::named("catwalk_stair_placeable");
 pub static CATWALK_STAIR_TAG: Tag = Tag::named("catwalk_stair");
 pub static CATWALK_UNSUPPORTED_TAG: Tag = Tag::named("catwalk_unsupported");
-pub static CATWALK_SCAFFHOLDING_TAG: Tag = Tag::named("catwalk_scaffholding");
+pub static CATWALK_SCAFFOLDING_TAG: Tag = Tag::named("catwalk_scaffolding");
 pub static STACKABLE_LADDER_TAG: Tag = Tag::named("stackable_ladder");
 pub static BARS_TAG: Tag = Tag::named("bars_connect");
 
@@ -19,8 +19,8 @@ pub fn register(r: &mut Registry) {
     r.shaped(&CRAFTING, "#grate/{m}", 8, &[" # ", "# #", " # "], &[('#', "#ore_block_plate/{m}")]);
     r.shaped(&CRAFTING, "#catwalk/{m}", 6, &["###"], &[('#', "#grate/{m}")]);
     r.shaped(&CRAFTING, "#supported_catwalk/{m}", 3, &["###", " m "], &[('#', "#catwalk/{m}"), ('m', "#materials/{m}")]);
-    r.shaped(&CRAFTING, "#scaffholding/{m}", 6, &["# #", "# #", "# #"], &[('#', "#grate/{m}")]);
-    r.shaped(&CRAFTING, "#scaffholding_catwalk/{m}", 1, &["c", "#"], &[('#', "#scaffholding/{m}"), ('c', "#catwalk/{m}")]);
+    r.shaped(&CRAFTING, "#scaffolding/{m}", 6, &["# #", "# #", "# #"], &[('#', "#grate/{m}")]);
+    r.shaped(&CRAFTING, "#scaffolding_catwalk/{m}", 1, &["c", "#"], &[('#', "#scaffolding/{m}"), ('c', "#catwalk/{m}")]);
     r.shaped(&CRAFTING, "#catwalk_stairs/{m}", 6, &["#  ", " # ", "  #"], &[('#', "#grate/{m}")]);
     r.shaped(&CRAFTING, "#handrailing/{m}", 8, &["mmm", "bbb"], &[('m', "#materials/{m}"), ('b', "#bars/{m}")]);
     r.shaped(&CRAFTING, "#handrailing_gate_flat/{m}", 1, &["hh"], &[('h', "#handrailing/{m}")]);
@@ -39,7 +39,7 @@ pub fn register(r: &mut Registry) {
     r.edit_pattern::<kind::Block>("#stained_glass/*")
         .tag("bars_connect");
 
-    for (kind, density) in [("nickel", 4.0), ("copper", 1.0), ("iron", 4.0), ("gold", 6.0), ("diamond", 2.0)] {
+    for (kind, density) in [("nickel", 4.0), ("copper", 3.0), ("iron", 4.0), ("gold", 6.0), ("diamond", 2.5)] {
         r.block(&Block::generated(format!("{kind}_plate_block")))
             .sound_group("metal")
             .hardness(3.0)
@@ -100,7 +100,8 @@ pub fn register(r: &mut Registry) {
             .texture(&format!("{kind}_catwalk"))
             .cutout()
             .cull_same()
-            .signal_blocker();
+            .signal_blocker()
+            .camera_through();
 
         lion_lib_api::registry::connected_pane_block(
             r.block(&Block::generated(format!("{kind}_bars")))
@@ -110,7 +111,8 @@ pub fn register(r: &mut Registry) {
                 .density(density)
                 .mined_by("pickaxe", 0)
                 .tab(&BUILDING)
-                .item_sprite(Dir::North),
+                .item_sprite(Dir::North)
+                .camera_through(),
             &BARS_TAG,
             1.0,
         );
@@ -122,7 +124,8 @@ pub fn register(r: &mut Registry) {
                 .mined_by("pickaxe", tool_tier::WOOD)
                 .tag(&format!("supported_catwalk/{kind}"))
                 .texture(&format!("{kind}_catwalk"))
-                .model_texture("0", &format!("{kind}_block")),
+                .model_texture("0", &format!("{kind}_block"))
+                .camera_through(),
             true,
         );
 
@@ -133,41 +136,44 @@ pub fn register(r: &mut Registry) {
                 .mined_by("pickaxe", tool_tier::WOOD)
                 .tag(&format!("catwalk/{kind}"))
                 .texture(&format!("{kind}_catwalk"))
-                .sides(&format!("{kind}_block")),
+                .sides(&format!("{kind}_block"))
+                .camera_through(),
             false,
         );
 
         define_catwalk_placement(
-            r.block(&Block::generated(format!("{kind}_scaffholding_catwalk")))
+            r.block(&Block::generated(format!("{kind}_scaffolding_catwalk")))
                 .hardness(3.0)
                 .density(density / 10.0)
                 .mined_by("pickaxe", tool_tier::WOOD)
-                .tag(&format!("scaffholding_catwalk/{kind}"))
-                .tag("catwalk_scaffholding_topped")
+                .tag(&format!("scaffolding_catwalk/{kind}"))
+                .tag("catwalk_scaffolding_topped")
                 .tag("non_full_block")
                 .tab(&BUILDING)
                 .texture(&format!("{kind}_mesh_supports"))
                 .model_texture("0", &format!("{kind}_block"))
                 .model_texture("1", &format!("{kind}_catwalk"))
                 .model_file("catwalk_scaffhold")
-                .hitbox([0.0, 0.0, 0.0], [16.0, 16.0, 16.0]),
+                .hitbox([0.0, 0.0, 0.0], [16.0, 16.0, 16.0])
+                .camera_through(),
             true,
         );
 
-        r.block(&Block::generated(format!("{kind}_scaffholding")))
+        r.block(&Block::generated(format!("{kind}_scaffolding")))
             .sound_group("metal")
             .hardness(3.0)
             .density(density / 10.0)
             .mined_by("pickaxe", tool_tier::WOOD)
-            .tag(&format!("scaffholding/{kind}"))
-            .tag("catwalk_scaffholding")
+            .tag(&format!("scaffolding/{kind}"))
+            .tag("catwalk_scaffolding")
             .tag("non_full_block")
             .tab(&BUILDING)
             .texture(&format!("{kind}_mesh_supports"))
             .model_texture("0", &format!("{kind}_block"))
             .model_file("scaffhold")
             .hitbox([0.0, 0.0, 0.0], [16.0, 16.0, 16.0])
-            .signal_blocker();
+            .signal_blocker()
+            .camera_through();
 
         define_catwalk_stair(
             r.block(&Block::generated(format!("{kind}_catwalk_stairs")))
@@ -178,7 +184,8 @@ pub fn register(r: &mut Registry) {
                 .density(0.1)
                 .texture(&format!("{kind}_catwalk"))
                 .sides(&format!("{kind}_block"))
-                .model_texture("1", &format!("{kind}_block")),
+                .model_texture("1", &format!("{kind}_block"))
+                .camera_through(),
         );
 
         define_handrailing(
@@ -190,7 +197,8 @@ pub fn register(r: &mut Registry) {
                 .tag(&format!("handrailing/{kind}"))
                 .density(0.2)
                 .texture(&format!("{kind}_block"))
-                .model_texture("0", &format!("{kind}_handrailing")),
+                .model_texture("0", &format!("{kind}_handrailing"))
+                .camera_through(),
         );
 
         define_handrailing_gate(
@@ -202,7 +210,9 @@ pub fn register(r: &mut Registry) {
                 .tag(&format!("handrailing_gate_flat/{kind}"))
                 .tag(&format!("handrailing_gate/{kind}"))
                 .density(0.2)
-                .texture(&format!("{kind}_handrailing")),
+                .texture(&format!("{kind}_block"))
+                .model_texture("0", &format!("{kind}_handrailing"))
+                .camera_through(),
         );
 
         define_ladder(
@@ -211,7 +221,8 @@ pub fn register(r: &mut Registry) {
                 .density(density / 10.0)
                 .tag(&format!("ladders/{kind}"))
                 .texture(&format!("{kind}_ladder"))
-                .item_sprite(Dir::North),
+                .item_sprite(Dir::North)
+                .camera_through(),
         );
 
         define_cage_lamp(r, kind, density);
@@ -232,9 +243,6 @@ pub fn define_cage_lamp(r: &mut Registry, kind: &str, density: f32) {
         ("white", [15, 15, 15]),
     ] {
         for (variant, is_trigger) in [("", false), ("_trigger", true)] {
-            if is_trigger {
-                continue;
-            }
             let block = &Block::generated(format!("{color}_cage{variant}_lamp_{kind}"));
 
             let mut i: ItemBuilder = r
@@ -264,30 +272,22 @@ pub fn define_cage_lamp(r: &mut Registry, kind: &str, density: f32) {
                 .model_file("cage_lamp")
                 .cutout()
                 .signal_blocker()
-                .tab(&COLORED);
+                .tab(&COLORED)
+                .prop("lit", ["off", "on"]);
 
-            let signal_name: String;
             if is_trigger {
-                //b = b.signal_switch(); // With this enabled, the number of states goes up way too much!
-                signal_name = "power".to_string();
+                b = b.signal_manual();
             } else {
-                b = b
-                    .prop("lit", ["off", "on"])
-                    .signal_sink()
-                    .on_signal(|s: &SignalEvent| {
-                        let (w, pos, level, old_level) = (s.world(), s.pos(), s.level(), s.level_before());
+                b = b.signal_sink().on_signal(|s: &SignalEvent| {
+                    let (w, pos, level, old_level) = (s.world(), s.pos(), s.level(), s.level_before());
 
-                        if (level > 0 && old_level == 0) || old_level > 0 && level == 0 {
-                            w.prop_cycle(pos, "lit");
-                        }
-                    });
-
-                signal_name = "lit".to_string();
+                    if (level > 0 && old_level == 0) || old_level > 0 && level == 0 {
+                        w.prop_cycle(pos, "lit");
+                    }
+                });
             }
 
-            let signal_name_clone = signal_name.clone();
-
-            b.model_texture("0", &format!("{kind}_plate"))
+            b.model_texture("0", &format!("{kind}_plate_block"))
                 .model_texture("1", &format!("{kind}_catwalk"))
                 .facing(Facings::ALL, Toward::Hit)
                 .needs(Dir::South, "")
@@ -295,11 +295,19 @@ pub fn define_cage_lamp(r: &mut Registry, kind: &str, density: f32) {
                 .hitbox([4.0, 4.0, 14.0], [12.0, 12.0, 16.0])
                 .on_use(move |u: &mut Use| -> bool {
                     let (w, pos) = (u.world(), u.pos());
-                    w.prop_cycle(pos, &signal_name);
+                    w.prop_cycle(pos, "lit");
+
+                    if is_trigger {
+                        if w.prop(pos, "lit").unwrap() == "on" {
+                            w.set_signal(pos, 15);
+                        } else {
+                            w.set_signal(pos, 0);
+                        }
+                    }
                     true
                 })
                 .states(move |p, s: State| {
-                    let lit = p.get(&signal_name_clone);
+                    let lit = p.get("lit");
                     if lit == "on" {
                         s.texture(&format!("cage_lamp_light_{color}"))
                             .light_rgb(light[0], light[1], light[2])
@@ -476,6 +484,11 @@ pub fn define_catwalk_placement(b: BlockBuilder, is_supported: bool) {
         .tab(&BUILDING)
         .cull_same()
         .cutout()
+        .preview_placement(|_state: u32, stack: ItemStack, face: u8, sneaking: bool| {
+            sneaking
+                || face != Dir::Up.face() as u8
+                || !(CATWALK_PLACEABLE_TAG.on_item(stack.item) || CATWALK_STAIR_PLACEABLE_TAG.on_item(stack.item))
+        })
         .on_use(|u: &mut Use| -> bool {
             if u.face() == Dir::Up {
                 // Check if the player is holding the same block as this type is
@@ -486,6 +499,8 @@ pub fn define_catwalk_placement(b: BlockBuilder, is_supported: bool) {
                 let held = inv.get(held_slot);
 
                 let places = item_info(held.item).and_then(|i| i.block).unwrap_or(0);
+
+                //w.set_signal(pos, level);
 
                 if places == 0 {
                     return false;
@@ -508,7 +523,7 @@ pub fn define_catwalk_placement(b: BlockBuilder, is_supported: bool) {
                 if can_place {
                     // Player is holding the stair block. Now what direction are they facing?
                     let player_entity: EntityState = w.entity(player).unwrap();
-                    let direction = get_direction_string_from_yaw(player_entity.yaw).to_string();
+                    let direction = lion_lib_api::math::get_direction_string_from_yaw(player_entity.yaw).to_string();
 
                     // Place a new stair
                     let facing: Dir = Dir::from_name(&direction).unwrap();
@@ -556,7 +571,7 @@ pub fn define_catwalk(b: BlockBuilder, is_supported: bool) {
                 let below = change.pos().below();
                 let block_below = change.world().block(below);
 
-                if CATWALK_SCAFFHOLDING_TAG.on_block(block_below) {
+                if CATWALK_SCAFFOLDING_TAG.on_block(block_below) {
                     change.world().prop_set(change.pos(), "mode", "supported");
                 } else {
                     change.world().prop_set(change.pos(), "mode", "normal");
@@ -593,9 +608,9 @@ pub fn define_catwalk_stair(b: BlockBuilder) {
         .outline([0.0, 8.0, 8.0], [16.0, 16.0, 16.0])
         .model_file("catwalk_stairs_unsupported")
         .facing(Facings::HORIZONTAL, Toward::Player)
+        .tag("non_full_block")
         .prop("mode", ["top", "top_catwalk", "normal", "normal_support"])
         .prop("support", ["unsupported", "supported"])
-        .tag("non_full_block")
         .states(|p, s: State| {
             let mode = p.get("mode");
             let supported = p.get("support");
@@ -625,6 +640,11 @@ pub fn define_catwalk_stair(b: BlockBuilder) {
         })
         .on_neighbor(|change: &mut BlockEvent| {
             process_stair_state(&change.world(), change.pos(), true);
+        })
+        .preview_placement(|_state: u32, stack: ItemStack, face: u8, sneaking: bool| {
+            sneaking
+                || face != Dir::Up.face() as u8
+                || !(CATWALK_PLACEABLE_TAG.on_item(stack.item) || CATWALK_STAIR_PLACEABLE_TAG.on_item(stack.item))
         })
         .on_use(|u: &mut Use| -> bool {
             let w = u.world();
@@ -662,7 +682,7 @@ pub fn define_catwalk_stair(b: BlockBuilder) {
                 if can_place {
                     // Player is holding the stair block. Now what direction are they facing?
                     let player_entity: EntityState = w.entity(player).unwrap();
-                    let direction = get_direction_string_from_yaw(player_entity.yaw).to_string();
+                    let direction = lion_lib_api::math::get_direction_string_from_yaw(player_entity.yaw).to_string();
 
                     // Place a new stair
                     let consume;
@@ -689,21 +709,13 @@ pub fn define_catwalk_stair(b: BlockBuilder) {
         .on_place(|w: &World, change: &BlockChange| {
             process_stair_state(w, change.pos, true);
         })
-        .on_break(|w: &World, change: &BlockChange| {
-            process_near_stair_state(w, change.pos);
-        })
+        .on_break(|w: &World, change: &BlockChange| process_near_stair_state(w, change.pos))
         .cutout()
         .cull_same();
 }
 
-fn get_direction_string_from_yaw(yaw: f32) -> &'static str {
-    let [x, z] = yaw_dir(yaw);
-    let direction = Dir::nearest([x, 0.0, z], Facings::HORIZONTAL);
-    direction.name()
-}
-
 pub fn extend_catwalk_rotated(w: &World, pos: BlockPos, block: u32, direction: &str) -> bool {
-    if w.block(pos) == 0 {
+    if w.block_flags(pos) & block_flags::REPLACEABLE != 0 || w.block(pos) == 0 {
         let state_to_place = Block::generated(block_name(block).to_string()).with(&[("facing", direction)]);
         w.set_block(pos, state_to_place);
         w.play_sound(&Sound::named("block.metal.place"), Vec3::new(pos.x as f64, pos.y as f64, pos.z as f64), 1.0);
@@ -713,7 +725,7 @@ pub fn extend_catwalk_rotated(w: &World, pos: BlockPos, block: u32, direction: &
 }
 
 pub fn extend_catwalk(w: &World, pos: BlockPos, block: u32) -> bool {
-    if w.block(pos) == 0 {
+    if w.block_flags(pos) & block_flags::REPLACEABLE != 0 || w.block(pos) == 0 {
         w.set_block(pos, block);
         w.play_sound(&Sound::named("block.metal.place"), Vec3::new(pos.x as f64, pos.y as f64, pos.z as f64), 1.0);
         return true;
@@ -775,10 +787,10 @@ pub fn extend_stair(w: &World, pos: BlockPos, rotates_on_place: bool, places_on_
 }
 
 pub fn process_near_stair_state(w: &World, pos: BlockPos) {
-    for dx in 0..3 {
-        for dy in 0..3 {
-            for dz in 0..3 {
-                let offset = pos.offset(dx - 1, dy - 1, dz - 1);
+    for dx in -1..1 {
+        for dy in -1..1 {
+            for dz in -1..1 {
+                let offset = pos.offset(dx, dy, dz);
                 if CATWALK_STAIR_TAG.on_block(w.block(offset)) {
                     process_stair_state(w, offset, false);
                 }
@@ -826,7 +838,7 @@ pub fn process_stair_state(w: &World, pos: BlockPos, recursive: bool) {
 
     if CATWALK_UNSUPPORTED_TAG.on_block(behind_block) {
         w.prop_set(pos, "mode", "top_catwalk");
-    } else if CATWALK_SCAFFHOLDING_TAG.on_block(behind_block) {
+    } else if CATWALK_SCAFFOLDING_TAG.on_block(behind_block) {
         w.prop_set(pos, "mode", "normal_support");
     } else {
         if CATWALK_STAIR_TAG.on_block(w.block(up)) {
@@ -842,7 +854,7 @@ pub fn process_stair_state(w: &World, pos: BlockPos, recursive: bool) {
         }
     }
 
-    if CATWALK_SCAFFHOLDING_TAG.on_block(w.block(pos.below())) {
+    if CATWALK_SCAFFOLDING_TAG.on_block(w.block(pos.below())) {
         w.prop_set(pos, "support", "supported");
     } else {
         w.prop_set(pos, "support", "unsupported");

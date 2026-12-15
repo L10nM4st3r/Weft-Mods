@@ -14,7 +14,10 @@ pub static STICKY_MACHINE_CASING: Block = Block::named("sticky_machine_casing");
 pub static CONDUCTIVE_MACHINE_CABLE: Block = Block::named("cable");
 
 pub static BATTERY_1: Block = Block::named("battery_1");
+pub static BATTERY_1_FRIED: Block = Block::named("battery_1_fried");
 pub static BATTERY_1_MENU: Menu = Menu::named("battery_1");
+
+pub static BATTERY_FAIL: Sound = Sound::named("machine.battery_fail");
 
 value! {
     /// Uses power to smelt items.
@@ -26,11 +29,14 @@ value! {
 pub static BATTERY_COMPONENT: Component<BatteryComponent> = Component::named("advanced_technology:battery");
 
 pub fn register(r: &mut Registry) {
-    r.instance_component(
-        &MACHINE_COMPONENT,
-        Machine { heat: 0, heat_tolerance: 512, environment_temp: 15 },
-        component_flags::SAVE | component_flags::SYNC_MENU,
-    );
+    r.instance_component(&ENVIRONMENT_TEMP, 0, component_flags::SAVE);
+
+    ////////////////////////////////////////////
+    // Sounds
+    r.sound(&BATTERY_FAIL)
+        .files(&["machines/battery_fail"])
+        .category(&MACHINES)
+        .pitch(0.9, 1.1);
 
     ////////////////////////////////////////////
     // Machine Base Casing Blocks
@@ -43,6 +49,7 @@ pub fn register(r: &mut Registry) {
         .sound_group("metal")
         .tag("conductor")
         .tag("cables")
+        .tag("heat_conductive")
         .texture("machine_level_1_base_conductive")
         .hardness(3.0)
         .mined_by("pickaxe", 0);
@@ -58,6 +65,7 @@ pub fn register(r: &mut Registry) {
         .sticky()
         .tag("conductor")
         .tag("cables")
+        .tag("heat_conductive")
         .texture("machine_level_1_base_sticky_conductive")
         .hardness(3.0)
         .mined_by("pickaxe", 0);
@@ -73,6 +81,7 @@ pub fn register(r: &mut Registry) {
         .sound_group("metal")
         .tag("conductor")
         .tag("cables")
+        .tag("heat_conductive")
         .texture("machine_level_1_conductive")
         .hardness(3.0)
         .mined_by("pickaxe", 0);
@@ -88,6 +97,7 @@ pub fn register(r: &mut Registry) {
         .sticky()
         .tag("conductor")
         .tag("cables")
+        .tag("heat_conductive")
         .texture("machine_level_1_sticky_conductive")
         .hardness(3.0)
         .mined_by("pickaxe", 0);
@@ -97,6 +107,7 @@ pub fn register(r: &mut Registry) {
         .grid_placement()
         .tag("conductor")
         .tag("cables")
+        .tag("heat_conductive")
         .texture("machine_level_1")
         .hardness(1.0)
         .mined_by("pickaxe", 0)
@@ -132,7 +143,6 @@ pub fn register(r: &mut Registry) {
 
     ////////////////////////////////////////////
     // Battery Level 1
-    // BATTERY_COMPONENT
     r.instance_component(&BATTERY_COMPONENT, BatteryComponent { stored: 0, stage: 0 }, component_flags::SAVE | component_flags::CARRIED);
     r.system(&BATTERY_COMPONENT, tick_battery);
 
@@ -140,12 +150,15 @@ pub fn register(r: &mut Registry) {
         .sound_group("metal")
         .tag("machine")
         .tag("conductor")
+        .tag("heat_conductive")
         .texture("machine_level_1_conductive")
         .sides("battery_level_1_filled_0")
         .hardness(3.0)
         .mined_by("pickaxe", 0)
         .prop("level", 0..=14)
         .attach(&BATTERY_COMPONENT)
+        .tag("heat_conductive")
+        .attach_with(&HEAT_STORAGE, weft_sdk::resource::Storage { stored: 0, capacity: 1000, max_in: 50, max_out: 50 })
         .on_place(|w: &World, change: &BlockChange| {
             let Some(e) = w.component(change.pos, &ENERGY) else { return };
             let Some(b) = w.component(change.pos, &BATTERY_COMPONENT) else { return };
@@ -159,19 +172,26 @@ pub fn register(r: &mut Registry) {
             let level_number = level.parse::<u8>().unwrap();
 
             let s = s.sides(&format!("battery_level_1_filled_{level}"));
-
             if level_number > 0 { s.light_rgb(level_number + 1, level_number + 1, level_number) } else { s }
         })
         .attach_with(&ENERGY, Energy { stored: 0, capacity: TIER_1_MAX_ENERGY_CAPACITY_BATTERY, max_in: 128, max_out: 128 })
         .opens(&BATTERY_1_MENU);
     create_battery_menu(r.menu(&BATTERY_1_MENU));
+    r.block(&BATTERY_1_FRIED)
+        .tag("heat_conductive")
+        .sound_group("metal")
+        .tag("machine")
+        .texture("machine_level_1")
+        .sides("battery_fried")
+        .hardness(3.0)
+        .mined_by("pickaxe", 0);
 }
 
 fn tick_battery(b: &mut SystemBatch<BatteryComponent>) {
     let w = b.world();
-    // if w.game_time() % 5 > 0 {
-    //     return;
-    // }
+    if w.game_time() % 5 > 0 {
+        return;
+    }
 
     for (owner, s, _ticks) in b.iter_mut() {
         let Some(e) = w.component(owner, &ENERGY) else { continue };
@@ -188,5 +208,6 @@ fn tick_battery(b: &mut SystemBatch<BatteryComponent>) {
         }
 
         s.stored = e.stored;
+        process_heat_no_cooling(w, owner, &BATTERY_FAIL, BATTERY_1_FRIED.id());
     }
 }

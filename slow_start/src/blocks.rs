@@ -25,6 +25,7 @@ pub static COPPER_ORE_TAG: Tag = Tag::named("ores/copper");
 pub static COAL_ORE_TAG: Tag = Tag::named("ores/coal");
 pub static IRON_ORE_TAG: Tag = Tag::named("ores/iron");
 pub static CRACKED_STONE_TAG: Tag = Tag::named("cracked_stone");
+pub static MACHINE_PICKAXE_TAG: Tag = Tag::named("machine");
 pub static KNIVES: Tag = Tag::named("tools/knife");
 pub static PICKAXES: Tag = Tag::named("tools/pickaxe");
 
@@ -269,6 +270,10 @@ fn on_brick_grown(b: &mut BlockEvent, from_block: &Block, to_block: &Block) {
 }
 
 fn break_stone(w: &World, b: &BlockChange) {
+    if MACHINE_PICKAXE_TAG.on_item(b.item) {
+        return; // Drills should break block normally
+    }
+
     if !ROCK_TAG.on_block(b.state) && !ORES_TAG.on_block(b.state) && !CRACKED_STONE_TAG.on_block(b.state) {
         return;
     }
@@ -336,10 +341,12 @@ fn break_stone(w: &World, b: &BlockChange) {
                 0
             }
         } else if ROCK_TAG.on_block(b.state) {
-            if SLATE.is(b.state) { block_info(SLATE_SHARD_ITEM.id()).unwrap().item.unwrap() } else { STONE_PEBBLE.id() }
+            if SLATE.is(b.state) { SLATE_SHARD_ITEM.id() } else { STONE_PEBBLE.id() }
         } else {
             return;
         };
+
+        // TODO: OPTIMIZE THIS! Don't use Block::generated!
         w.set_block(pos, Block::generated(block_to_place).id());
 
         let ray_hit = w.looked_at(player, 6.0, Ray::blocks());

@@ -1,26 +1,36 @@
-use advanced_technology_api::{MACHINES, RESEARCH_CHIP, ResearchChip};
+use advanced_technology_api::{GUNS, HEAT_STORAGE, MACHINES, RESEARCH_CHIP, ResearchChip};
 use weft_sdk::*;
 
 mod blocks;
 mod decoration_blocks;
+//mod guns;
 mod keytips;
 mod machines;
 mod ores;
 mod recipes;
+mod wrench;
 
 declare_mod!(deps: ["base"], init: init);
 
 pub static MAIN_TAB: CreativeTab = CreativeTab::named("advanced_technology:main");
 pub static LIMESTONE: Item = Item::named("base:limestone");
+pub static HEAT_CHANNEL: Record = Record::named("advanced_technology:heat");
+pub static HEAT_CONDUCTOR: Tag = Tag::named("heat_conductive");
+pub static HEAT_PRODUCER: Tag = Tag::named("heat_producer");
 
 fn init(r: &mut Registry) {
     r.sound_category(&MACHINES);
+    r.sound_category(&GUNS);
     r.creative_tab(&MAIN_TAB, &LIMESTONE);
+
+    weft_sdk::resource::register_directed(r, &HEAT_CHANNEL, &HEAT_CONDUCTOR, &HEAT_STORAGE, "heat", &HEAT_PRODUCER);
 
     ores::register(r);
     blocks::register(r);
     machines::register(r);
+    //guns::register(r);
     decoration_blocks::register(r);
+    wrench::register(r);
     recipes::register(r);
     keytips::register(r);
 
@@ -33,7 +43,8 @@ fn init(r: &mut Registry) {
     for i in [tool_tier::WOOD, tool_tier::STONE, tool_tier::IRON, tool_tier::DIAMOND] {
         r.item(Item::generated(format!("drill_tool_{i}")))
             .no_tab()
-            .tool("pickaxe", i);
+            .tool("pickaxe", i)
+            .tag("machine");
     }
 
     // Create sound effects

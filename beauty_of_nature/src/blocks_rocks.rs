@@ -15,7 +15,7 @@ pub fn register(r: &mut Registry) {
     lion_lib_api::registry::stone_blockset(r, "slate", 1.5, 1.5, true, true, false);
     lion_lib_api::registry::stone_blockset(r, "dense_rock", 3.0, 3.0, true, true, true);
     lion_lib_api::registry::stone_blockset(r, "super_dense_rock", 25.0, 6.0, true, true, true);
-    lion_lib_api::registry::stone_blockset(r, "ultra_dense_rock", 50.0, 12.0, true, false, false);
+    lion_lib_api::registry::stone_blockset(r, "ultra_dense_rock", 50.0, 12.0, true, true, false);
     lion_lib_api::registry::stone_blockset(r, "upper_mantle_rock", 125.0, 32.0, false, false, false);
     lion_lib_api::registry::stone_blockset(r, "lower_mantle_rock", 250.0, 64.0, false, false, false);
     lion_lib_api::registry::stone_blockset(r, "core_alloy", 500.0, 128.0, false, false, false);

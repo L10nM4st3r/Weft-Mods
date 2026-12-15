@@ -1,0 +1,70 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.pistol.hold": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"mainArm": {
+					"rotation": {
+						"0.0": [-90, 0, 0],
+						"0.5": [-91, 0, 0],
+						"1.0": [-90, 0, 0]
+					}
+				}
+			}
+		},
+		"animation.pistol.hold.first_person": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"mainArm": {
+					"rotation": {
+						"0.0": [-90, 0, 0],
+						"0.5": [-91, 0, 0],
+						"1.0": [-90, 0, 0]
+					},
+					"position": [-4, 0, 0]
+				}
+			}
+		},
+		"animation.pistol.swing": {
+			"loop": true,
+			"bones": {
+				"mainArm": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		},
+		"animation.pistol.swing.first_person": {
+			"loop": true,
+			"bones": {
+				"mainArm": {
+					"rotation": [0, 0, 0]
+				}
+			}
+		},
+		"animation.pistol.use": {
+			"loop": true,
+			"bones": {
+				"rightArm": {
+					"rotation": [-59.6388, -40.7894, -20.9409]
+				},
+				"mainArm": {
+					"rotation": [0, 0, 7.5]
+				}
+			}
+		},
+		"animation.pistol.use.first_person": {
+			"loop": true,
+			"bones": {
+				"rightArm": {
+					"position": [3, 0, 0]
+				},
+				"mainArm": {
+					"rotation": [0, 5, -12.5]
+				}
+			}
+		}
+	}
+}

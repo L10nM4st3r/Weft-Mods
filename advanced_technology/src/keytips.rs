@@ -68,6 +68,12 @@ pub fn register(r: &mut Registry) {
         .add_keyword("crafter")
         .register(r);
 
+    KeytipsTooltip::edit("advanced_technology:air_cooler")
+        .add_stat("stores_energy:128")
+        .add_stat("consumes_energy:8")
+        .add_stat("cooling:250")
+        .register(r);
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // ITEMS
     //keytips_api::set_keytips_tooltip(r, "advanced_technology:hammer", KeytipsTooltip::new().set_flavor_text("'THIS IS NOT A DRILL!'"));

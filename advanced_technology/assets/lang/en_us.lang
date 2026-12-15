@@ -6,6 +6,12 @@ mod.advanced_technology.authors = L10nM4st3r
 config.advanced_technology.volume_machines = Machine Volume
 
 
+
+item.advanced_technology.double_barrel_pistol = Double Barrel Pistol
+keytips.flavor_text..advanced_technology:double_barrel_pistol = 'About as good in real life as my modeling skills were when I made this.'
+
+
+
 advanced_technology.energy = Energy {0}/{1}
 advanced_technology.heat = Heat {0}/{1}
 advanced_technology.research = Research
@@ -34,7 +40,16 @@ block.advanced_technology.item_transporter.tooltip = {on_key:!core:sneak}{lang:t
 menu.advanced_technology.item_transporter = Item Transporter
 
 
+block.advanced_technology.item_transporter_junction = Item Transporter Downwards Output
+block.advanced_technology.item_transporter_junction_up = Item Transporter Upwards Output
+block.advanced_technology.item_transporter_junction_alt = Item Transporter Downwards Input
+block.advanced_technology.item_transporter_junction_up_alt = Item Transporter Upwards Input
+
+
+menu.advanced_technology.solar_panel = Solar Panel
 block.advanced_technology.solar_panel = Solar Panel
+block.advanced_technology.solar_panel_fried = Ruined Solar Panel
+
 block.advanced_technology.drill = Drill
 block.advanced_technology.drill.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Breaks blocks in front of it.{/on_key}
 
@@ -46,24 +61,49 @@ block.advanced_technology.coal_generator.tooltip = {on_key:!core:sneak}{lang:too
 recipe.advanced_technology.lathe_recipes = Lathe Slicing
 menu.advanced_technology.lathe = Electronic Lathe
 block.advanced_technology.lathe = Electronic Lathe
+block.advanced_technology.lathe_broken = Broken Electronic Lathe
+keytips.description.advanced_technology:lathe_broken = Has been destroyed by overhating.
 block.advanced_technology.lathe.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to slice items into thin peices.{/on_key}
+
+recipe.advanced_technology.washer_recipes = Industrial Washing
+menu.advanced_technology.washer = Washer
+block.advanced_technology.washer = Washer
+block.advanced_technology.washer_broken = Broken Washer
+keytips.description.advanced_technology:washer_broken = Has been destroyed by overhating.
+block.advanced_technology.washer.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to wash items.{/on_key}
 
 recipe.advanced_technology.crusher_recipes = Crushing
 menu.advanced_technology.crusher = Crusher
 block.advanced_technology.crusher = Crusher
+block.advanced_technology.crusher_broken = Broken Crusher
+keytips.description.advanced_technology:crusher_broken = Has been destroyed by overhating.
 block.advanced_technology.crusher.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to crush items.{/on_key}
 
 recipe.advanced_technology.alloy_smelter_recipes = Alloy Smelting
 menu.advanced_technology.alloy_smelter = Alloy Smelter
 block.advanced_technology.alloy_smelter = Alloy Smelter
+block.advanced_technology.alloy_smelter_broken = Broken Alloy Smelter
+keytips.description.advanced_technology:alloy_smelter_broken = Has been destroyed by overhating.
 block.advanced_technology.alloy_smelter.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to smelt items. Smelts 2 items at once, allowing the processing of special recipes.{/on_key}
 
 menu.advanced_technology.smelter = Smelter
 block.advanced_technology.smelter = Smelter
+block.advanced_technology.smelter_broken = Broken Smelter
+keytips.description.advanced_technology:smelter_broken = Has been destroyed by overhating.
 block.advanced_technology.smelter.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to smelt items. Slightly slower than a furnace, but doesn't consume fuel.{/on_key}
+
+
+menu.advanced_technology.air_cooler = Air Cooler
+block.advanced_technology.air_cooler = Air Cooler
+block.advanced_technology.air_cooler_broken = Broken Air Cooler
+keytips.description.advanced_technology:air_cooler_broken = Has been destroyed by overhating.
+block.advanced_technology.air_cooler.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Uses electricity to lower the temperature of all connected machines.\nMost effective when it is in the open on the surface, but can be used underground too. Keep both its top and bottom face un-obstructed.{/on_key}
+keytips.description.advanced_technology:air_cooler = Uses electricity to lower the temperature of all connected machines.\nMost effective when it is in the open on the surface, but can be used underground too. Keep both its top and bottom face un-obstructed.
 
 menu.advanced_technology.research_node_1 = Research Node
 block.advanced_technology.research_node_1 = Research Node
+block.advanced_technology.research_node_1_broken = Broken Research Node
+keytips.description.advanced_technology:research_node_1_broken = Has been destroyed by overhating.
 block.advanced_technology.research_node_1.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Generates research when powered.{/on_key}
 
 recipe.advanced_technology.machine_builder_recipes = Crafting - Machine Builder
@@ -71,10 +111,12 @@ menu.advanced_technology.machine_builder = Machine Builder
 block.advanced_technology.machine_builder = Machine Builder
 block.advanced_technology.machine_builder.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Allows building more complex machines. Feed with research to unlock more powerful machines.{/on_key}
 
+
 menu.advanced_technology.battery_1 = Battery
 block.advanced_technology.battery_1 = Battery
 block.advanced_technology.battery_1.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Stores energy for future use.{/on_key}\nStored energy: {value:advanced_technology.battery.stored}
-
+block.advanced_technology.battery_1_fried = Fried Battery
+block.advanced_technology.battery_1_fried.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}A destroyed battery.{/on_key}
 
 research_chip.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Input into a machine builder to unlock recipes.{/on_key}
 research_chip.name = Research
@@ -100,6 +142,10 @@ item.advanced_technology.drill_tool_200 = Drill Level Iron
 item.advanced_technology.drill_tool_300 = Drill Level Diamond
 
 
+item.advanced_technology.iron_nugget = Iron Nugget
+item.advanced_technology.copper_nugget = Copper Nugget
+item.advanced_technology.gold_nugget = Gold Nugget
+item.advanced_technology.nickel_nugget = Nickel Nugget
 item.advanced_technology.silicon = Pure Silicon Blob
 item.advanced_technology.silicon_wafer = Pure Silicon Wafer
 item.advanced_technology.crushed_coal = Crushed Coal Dust
@@ -116,6 +162,7 @@ item.advanced_technology.gold_plate = Gold Plate
 item.advanced_technology.nickel_plate = Nickel Plate
 item.advanced_technology.iron_wire_cutters = Wire Cutters
 item.advanced_technology.iron_hammer = Hammer
+item.advanced_technology.iron_wrench = Wrench
 
 
 block.advanced_technology.nickel_block = Nickel Block
@@ -132,8 +179,8 @@ shape.nickel_ore = {0} Nickel Ore
 
 
 
-block.advanced_technology.nickel_scaffholding = Nickel Scaffholding
-block.advanced_technology.nickel_scaffholding_catwalk = Nickel Scaffholding Catwalk
+block.advanced_technology.nickel_scaffolding = Nickel Scaffolding
+block.advanced_technology.nickel_scaffolding_catwalk = Nickel Scaffolding Catwalk
 block.advanced_technology.nickel_supported_catwalk = Nickel Supported Catwalk
 block.advanced_technology.nickel_catwalk = Nickel Catwalk
 block.advanced_technology.nickel_grate = Nickel Grate
@@ -174,8 +221,8 @@ block.advanced_technology.magenta_cage_trigger_lamp_nickel = Magenta Nickel Trig
 
 
 
-block.advanced_technology.iron_scaffholding = Iron Scaffholding
-block.advanced_technology.iron_scaffholding_catwalk = Iron Scaffholding Catwalk
+block.advanced_technology.iron_scaffolding = Iron Scaffolding
+block.advanced_technology.iron_scaffolding_catwalk = Iron Scaffolding Catwalk
 block.advanced_technology.iron_supported_catwalk = Iron Supported Catwalk
 block.advanced_technology.iron_catwalk = Iron Catwalk
 block.advanced_technology.iron_grate = Iron Grate
@@ -216,8 +263,8 @@ block.advanced_technology.magenta_cage_trigger_lamp_iron = Magenta Iron Trigger 
 
 
 
-block.advanced_technology.gold_scaffholding = Gold Scaffholding
-block.advanced_technology.gold_scaffholding_catwalk = Gold Scaffholding Catwalk
+block.advanced_technology.gold_scaffolding = Gold Scaffolding
+block.advanced_technology.gold_scaffolding_catwalk = Gold Scaffolding Catwalk
 block.advanced_technology.gold_supported_catwalk = Gold Supported Catwalk
 block.advanced_technology.gold_catwalk = Gold Catwalk
 block.advanced_technology.gold_grate = Gold Grate
@@ -258,8 +305,8 @@ block.advanced_technology.magenta_cage_trigger_lamp_gold = Magenta Gold Trigger 
 
 
 
-block.advanced_technology.diamond_scaffholding = Diamond Scaffholding
-block.advanced_technology.diamond_scaffholding_catwalk = Diamond Scaffholding Catwalk
+block.advanced_technology.diamond_scaffolding = Diamond Scaffolding
+block.advanced_technology.diamond_scaffolding_catwalk = Diamond Scaffolding Catwalk
 block.advanced_technology.diamond_supported_catwalk = Diamond Supported Catwalk
 block.advanced_technology.diamond_catwalk = Diamond Catwalk
 block.advanced_technology.diamond_grate = Diamond Grate
@@ -300,8 +347,8 @@ block.advanced_technology.magenta_cage_trigger_lamp_diamond = Magenta Diamond Tr
 
 
 
-block.advanced_technology.copper_scaffholding = Copper Scaffholding
-block.advanced_technology.copper_scaffholding_catwalk = Copper Scaffholding Catwalk
+block.advanced_technology.copper_scaffolding = Copper Scaffolding
+block.advanced_technology.copper_scaffolding_catwalk = Copper Scaffolding Catwalk
 block.advanced_technology.copper_supported_catwalk = Copper Supported Catwalk
 block.advanced_technology.copper_catwalk = Copper Catwalk
 block.advanced_technology.copper_grate = Copper Grate
@@ -390,6 +437,7 @@ keytips.description.advanced_technology:lathe = Slices items into thin peices.
 keytips.description.advanced_technology:drill = Mines blocks in front of it.
 keytips.flavor_text.advanced_technology:drill = 'This is only a drill.'
 keytips.description.advanced_technology:solar_panel = Generates energy when exposed to sunlight.
+keytips.description.advanced_technology:solar_panel_fried = A destroyed solar panel.
 keytips.description.advanced_technology:coal_generator = Turns fuel into energy at very low efficiency.
 keytips.description.advanced_technology:smelter = Smelts items. Slightly slower than a furnace, but doesn't consume fuel.
 keytips.description.advanced_technology:alloy_smelter = Smelts 2 items at once, allowing the processing of special recipes.
@@ -397,6 +445,7 @@ keytips.description.advanced_technology:research_node_1 = Generates 1 research p
 keytips.description.advanced_technology:machine_builder = When fed with research, allows crafting more advanced machines.
 keytips.description.advanced_technology:battery_1 = Stores energy for later consumption.
 keytips.bottom_text.advanced_technology:battery_1 = Stored energy: {#f5fc2f}{value:advanced_technology.battery.stored}{color:default}
+keytips.description.advanced_technology:battery_1_fried = A destroyed battery.
 keytips.description.advanced_technology:crusher = Crushes items into different items.
 keytips.description.advanced_technology:iron_wire_cutter = Cuts metal plates into wires.
 keytips.description.advanced_technology:iron_hammer = Flattens metal ingots into plates.

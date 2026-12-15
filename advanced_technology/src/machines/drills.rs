@@ -12,7 +12,7 @@ pub fn register(r: &mut Registry) {
     r.instance_component(
         &DRILL_COMPONENT,
         DrillComponent { consumed: 16, mining_speed: 0.1, mining_time: 0.0, mining_level: tool_tier::IRON, active: false },
-        component_flags::SAVE | component_flags::SYNC_MENU,
+        component_flags::SAVE,
     );
     r.system(&DRILL_COMPONENT, tick_drill);
     r.block(&DRILL)
@@ -20,6 +20,7 @@ pub fn register(r: &mut Registry) {
         .grid_placement()
         .tag("machine")
         .tag("conductor")
+        .tag("heat_conductive")
         .texture("machine_level_1_conductive")
         .hardness(3.0)
         .mined_by("pickaxe", 0)

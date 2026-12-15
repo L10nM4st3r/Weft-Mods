@@ -36,6 +36,7 @@ jobs:
             advanced_technology
             tetanus
             keytips
+            world_builder
 
   release:
     needs: build
@@ -70,3 +71,4 @@ jobs:
             advanced_technology
             tetanus
             keytips
+            world_builder

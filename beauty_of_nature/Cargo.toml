@@ -1,6 +1,6 @@
 [package]
 name = "beauty_of_nature"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 
 [lib]
@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
 # name = "examplemod"
 
 [dependencies]
-weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
-base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
 lion_lib_api = { path = "../lion_lib/api" }
 tetanus_api = { path = "../tetanus/api" }
 

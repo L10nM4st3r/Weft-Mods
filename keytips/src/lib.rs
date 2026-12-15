@@ -5,6 +5,7 @@ use weft_sdk::{ENERGY, LIGHT, *};
 declare_mod!(deps: [], after: ["base", "slow_start"], side: Client, init: init);
 
 static CONDUCTIVE: Tag = Tag::named("conductor");
+static HEAT_CONDUCTIVE: Tag = Tag::named("heat_conductive");
 static GRAVITY: Tag = Tag::named("gravity");
 static EMITS_LIGHT: Tag = Tag::named("emits_light");
 
@@ -175,6 +176,9 @@ fn generate_block_tooltip(block: u32, tooltip: KeytipsTooltip) -> KeytipsTooltip
     }
     if CONDUCTIVE.on_block(block) {
         tooltip = tooltip.add_keyword("conductive");
+    }
+    if HEAT_CONDUCTIVE.on_block(block) {
+        tooltip = tooltip.add_keyword("heat_conductive");
     }
     if block_info.adhesive_faces.count() > 0 {
         tooltip = tooltip.add_keyword("sticky");

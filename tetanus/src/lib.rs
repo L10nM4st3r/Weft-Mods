@@ -487,33 +487,32 @@ fn tick_player_thirst(w: &World, id: u64, st: EntityState) {
 
 fn tick_player_temperature(w: &World, id: u64, st: EntityState) {
     let Some(temperature) = w.component_mut(id, &TEMPERATURE) else { return };
-    if w.game_time() % TEMPERATURE_UPDATE_FREQUENCY.get() as u64 > 0 {
-        return;
-    }
-
-    temperature.environmental_temperature =
-        get_block_temperature(w, BlockPos { x: st.pos.x as i32, y: st.pos.y as i32, z: st.pos.z as i32 });
-
-    temperature.environmental_temperature += w.attribute(id, &ATTRIBUTE_BASE_TEMPERATURE) as f32;
-    if temperature.environmental_temperature > 26.0 {
+    if w.game_time() % TEMPERATURE_UPDATE_FREQUENCY.get() as u64 == 0 {
         temperature.environmental_temperature =
-            (temperature.environmental_temperature - w.attribute(id, &ATTRIBUTE_HEAT_RESISTANCE) as f32).clamp(26.0, f32::MAX);
-    }
-    if temperature.environmental_temperature < 16.0 {
-        temperature.environmental_temperature =
-            (temperature.environmental_temperature + w.attribute(id, &ATTRIBUTE_COLD_RESISTANCE) as f32).clamp(f32::MIN, 16.0);
-    }
+            get_block_temperature(w, BlockPos { x: st.pos.x as i32, y: st.pos.y as i32, z: st.pos.z as i32 });
 
-    let temperature_rate = (w.attribute(id, &TEMPERATURE_RATE) as f32).clamp(0.00001, f32::MAX);
+        temperature.environmental_temperature += w.attribute(id, &ATTRIBUTE_BASE_TEMPERATURE) as f32;
+        if temperature.environmental_temperature > 26.0 {
+            temperature.environmental_temperature =
+                (temperature.environmental_temperature - w.attribute(id, &ATTRIBUTE_HEAT_RESISTANCE) as f32).clamp(26.0, f32::MAX);
+        }
+        if temperature.environmental_temperature < 16.0 {
+            temperature.environmental_temperature =
+                (temperature.environmental_temperature + w.attribute(id, &ATTRIBUTE_COLD_RESISTANCE) as f32).clamp(f32::MIN, 16.0);
+        }
 
-    if temperature.body_temperature < temperature.environmental_temperature {
-        let difference = temperature.environmental_temperature - temperature.body_temperature;
-        let move_temperature = temperature_rate.max(difference * 0.4).min(difference) / 100.0;
-        temperature.body_temperature += move_temperature;
-    } else if temperature.body_temperature > temperature.environmental_temperature {
-        let difference = temperature.body_temperature - temperature.environmental_temperature;
-        let move_temperature = temperature_rate.max(difference * 0.4).min(difference) / 100.0;
-        temperature.body_temperature -= move_temperature;
+        let temperature_rate =
+            (w.attribute(id, &TEMPERATURE_RATE) as f32).clamp(0.00001, f32::MAX) * TEMPERATURE_UPDATE_FREQUENCY.get() as f32;
+
+        if temperature.body_temperature < temperature.environmental_temperature {
+            let difference = temperature.environmental_temperature - temperature.body_temperature;
+            let move_temperature = temperature_rate.max(difference * 0.4).min(difference) / 100.0;
+            temperature.body_temperature += move_temperature;
+        } else if temperature.body_temperature > temperature.environmental_temperature {
+            let difference = temperature.body_temperature - temperature.environmental_temperature;
+            let move_temperature = temperature_rate.max(difference * 0.4).min(difference) / 100.0;
+            temperature.body_temperature -= move_temperature;
+        }
     }
 
     if temperature.body_temperature > 35.0 {

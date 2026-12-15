@@ -1,11 +1,12 @@
 use base_api::{
     recipes::CRAFTING,
-    tabs::{BUILDING, INGREDIENTS, TOOLS},
+    tabs::{BUILDING, INGREDIENTS},
 };
 use weft_sdk::*;
 
 pub static LITHIUM_BLOCK: Block = Block::named("lithium_block");
 pub static NICKEL_BLOCK: Block = Block::named("nickel_block");
+
 pub fn register(r: &mut Registry) {
     lion_lib_api::register_ore_type(r, lion_lib_api::OreDefinition::new("lithium", "lithium_ore"));
     lion_lib_api::register_ore_type(r, lion_lib_api::OreDefinition::new("nickel", "nickel_ore"));
@@ -36,27 +37,44 @@ pub fn register(r: &mut Registry) {
         ("iron_plate", "iron_plate", "plates/iron"),
         ("gold_plate", "gold_plate", "plates/gold"),
         ("nickel_plate", "nickel_plate", "plates/nickel"),
+        ("copper_nugget", "copper_nugget", "nugget/copper"),
+        ("gold_nugget", "gold_nugget", "nugget/gold"),
+        ("iron_nugget", "iron_nugget", "nugget/iron"),
+        ("nickel_nugget", "nickel_nugget", "nugget/nickel"),
     ] {
         let i = r.item(Item::generated(item.into())).tab(&INGREDIENTS);
         let i = if material.is_empty() { i } else { i.tag(&format!("materials/{material}")) };
         let _ = if tag.is_empty() { i } else { i.tag(tag) };
     }
 
-    r.item(Item::generated("iron_wire_cutters".into()))
-        .durability(128)
-        .tool("wire_cutter", tool_tier::IRON)
-        .tab(&TOOLS);
-
-    r.item(Item::generated("iron_hammer".into()))
-        .durability(128)
-        .tool("hammer", tool_tier::IRON)
-        .tab(&TOOLS);
-
     r.shaped(&CRAFTING, "#ore_block_plate/{m}", 16, &[" # ", "# #", " # "], &[('#', "#ore_blocks/{m}")]);
     r.shaped(&CRAFTING, "#ore_block_tiles/{m}", 4, &["##", "##"], &[('#', "#ore_block_plate/{m}")]);
     r.shaped(&CRAFTING, "#ore_block_small_tiles/{m}", 4, &["##", "##"], &[('#', "#ore_block_tiles/{m}")]);
     r.shaped(&CRAFTING, "#ore_block_pillar/{m}", 4, &["#", "#", "#"], &[('#', "#ore_block_plate/{m}")]);
     r.shaped(&CRAFTING, "#ore_block_chiseled/{m}", 4, &["##", "##"], &[('#', "#ore_block_pillar/{m}")]);
+    r.shapeless(&CRAFTING, "#nugget/{m}", 9, &["#ingots/{m}"], 0);
+    r.shapeless(&CRAFTING, "#ingots/{m}", 1, &["#nugget/{m}"], 0)
+        .input_amounts(&[9]);
+    r.shapeless(&CRAFTING, "#ingots/{m}", 1, &["#nugget/{m}", "#nugget/{m}", "#nugget/{m}"], 0)
+        .input_amounts(&[3, 3, 3])
+        .hidden();
+    r.shapeless(
+        &CRAFTING,
+        "#ingots/{m}",
+        1,
+        &[
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+            "#nugget/{m}",
+        ],
+        0,
+    );
 
     for m in ["iron", "gold", "lithium", "nickel", "copper"] {
         r.item(Item::generated(format!("crushed_{m}")))

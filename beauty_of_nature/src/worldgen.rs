@@ -1,7 +1,7 @@
 //! What the overworld has more of: flowers, branches, pebbles and wild crops on the surface
 //! (scatters, by biome), and dense rock deep down with ores of its own.
 
-use base_api::blocks::MOSS;
+use base_api::blocks::{COAL_ORE, COPPER_ORE, DIAMOND_ORE, GOLD_ORE, IRON_ORE, MOSS, REDSTONE_ORE};
 use base_api::tree_kind::TREE_KINDS;
 use base_api::util::gentle;
 use base_api::{dimensions::OVERWORLD, tree_kind::FLOWER_COVER};
@@ -49,6 +49,7 @@ static LARGE_CLOVER_FEATURE: Feature = Feature::named("beauty_of_nature:large_cl
 static MUSHROOM_DARK_PURPLE_MYCELIUM_BLOBS: Feature = Feature::named("beauty_of_nature:mushroom_dark_purple_mycelium_blobs");
 static MUSHROOM_PINK_MYCELIUM_BLOBS: Feature = Feature::named("beauty_of_nature:mushroom_pink_mycelium_blobs");
 static SLATE_BLOBS: Feature = Feature::named("beauty_of_nature:slate_blobs");
+//static GLOWING_MUSHROOM_CAVES_GENERATOR: Feature = Feature::named("beauty_of_nature:glowing_mushroom_caves_generator");
 
 static LARGE_MUSHROOM_PURPLE: Feature = Feature::named("beauty_of_nature:large_mushroom_purple");
 
@@ -174,7 +175,7 @@ pub fn register(r: &mut Registry) {
         });
 
     r.scatter(&OVERGROWN_GRASS_FEATURE)
-        .impostor()
+        //.impostor()
         .density(&OVERGROWN_GRASS_COVER)
         .spacing(1)
         .biome("#overgrown_grass")
@@ -216,7 +217,6 @@ pub fn register(r: &mut Registry) {
         });
 
     r.scatter(&MUSHROOM_DARK_PURPLE_MYCELIUM_BLOBS)
-        //.impostor()
         .biome("#mycelium_blobs_dark_purple")
         .spacing(8)
         .vein(Vein::disk(3.0, 3.0))
@@ -357,6 +357,32 @@ pub fn register(r: &mut Registry) {
         .set(&FLOWER_COVER, 0.05)
         .set_text(&FLOWERS, "beauty_of_nature:purple_mushroom");
 
+    //     r.biome(&GLOWING_MUSHROOM_CAVES).tag("cave").tag("dark");
+    //
+    //     r.feature(&GLOWING_MUSHROOM_CAVES_GENERATOR)
+    //         .dimension(&OVERWORLD)
+    //         .generate(|g| {
+    //             let cave_id = GLOWING_MUSHROOM_CAVES.id() as u16;
+    //             let biomes = *g.biomes();
+    //
+    //             let is_cave = |x: i32, z: i32| (0..16).contains(&x) && (0..16).contains(&z) && biomes[z as usize * 16 + x as usize] == cave_id;
+    //
+    //             for z in 0..16i32 {
+    //                 for x in 0..16i32 {
+    //                     for y in 0..16 {
+    //                         if is_cave(x, z) {
+    //                             g.set(x as usize, y, z as usize, 0); // air
+    //                         } else if [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+    //                             .into_iter()
+    //                             .any(|(nx, nz)| is_cave(nx, nz))
+    //                         {
+    //                             g.set(x as usize, y, z as usize, WET_DIRT.id());
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //         });
+
     r.biome(&WETLANDS)
         .humidity(0.15..)
         .temperature(0.15..)
@@ -399,8 +425,12 @@ pub fn register(r: &mut Registry) {
                 .field("base:surface_mountains", 0.45..)
                 .field("base:surface_temperature", 0.0..)
                 .field("base:weirdness", 0.05..),
-        )
-        .cave_biome_remove("base:deep_caves");
+        );
+    // .insert_before(
+    //     &comps::terrain::CAVE_BIOMES,
+    //     "base:deep_caves",
+    //     abi::CaveBiome { name: GLOWING_MUSHROOM_CAVES.name().into(), depth: -32, size: 64.0, threshold: 0.4 },
+    // );
 
     if r.has_mod("tetanus") {
         r.edit::<kind::Dimension>(&OVERWORLD).set(
@@ -435,6 +465,8 @@ pub fn register(r: &mut Registry) {
     //     .priority(2)
     //     .stage(abi::stage::STRUCTURES)
     //     .template(&ABANDONED_HOUSE_1_TEMPLATE);
+
+    // The last: share left out where it would touch a cave, vanilla's.
 }
 /// Create multiple layers of different rocks.
 fn rock_layers(g: &mut Gen) {

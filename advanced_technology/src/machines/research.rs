@@ -2,6 +2,7 @@ use advanced_technology_api::*;
 use weft_sdk::*;
 
 pub static RESEARCH_NODE_1: Block = Block::named("research_node_1");
+pub static RESEARCH_NODE_1_BROKEN: Block = Block::named("research_node_1_broken");
 pub static RESEARCH_NODE_1_MENU: Menu = Menu::named("research_node_1");
 
 pub static MACHINE_BUILDER: Block = Block::named("machine_builder");
@@ -85,6 +86,7 @@ pub fn register(r: &mut Registry) {
         .sound_group("metal")
         .tag("machine")
         .tag("conductor")
+        .tag("heat_producer")
         .texture("machine_level_1_conductive")
         .sides("research_node_1")
         .hardness(3.0)
@@ -92,14 +94,25 @@ pub fn register(r: &mut Registry) {
         .prop("active", ["false", "true"])
         .states(|p, s: State| s.sides(if p.is("active", "true") { "research_node_1_active" } else { "research_node_1" }))
         .attach_with(&ENERGY, Energy { stored: 0, capacity: TIER_1_MAX_ENERGY_CAPACITY_MACHINE, max_in: 16, max_out: 0 })
-        .attach_with(&MACHINE_COMPONENT, Machine { heat: 0, heat_tolerance: 512, environment_temp: i32::MAX })
         .attach_with(
             &RESEARCH_COMPONENT,
             Research { power_consumption: 16, generated: 1, generation_speed: 20 * 60, timer: 0, is_active: false },
         )
+        .tag("heat_conductive")
+        .attach_with(&HEAT_STORAGE, weft_sdk::resource::Storage { stored: 0, capacity: 100, max_in: 50, max_out: 50 })
+        .attach_with(&ENVIRONMENT_TEMP, i64::MAX)
         .inventory(1)
         .opens(&RESEARCH_NODE_1_MENU);
     create_research_generator_menu(r.menu(&RESEARCH_NODE_1_MENU));
+
+    r.block(&RESEARCH_NODE_1_BROKEN)
+        .tag("heat_conductive")
+        .sound_group("metal")
+        .tag("machine")
+        .texture("machine_level_1_broken")
+        .sides("research_node_1_broken")
+        .hardness(3.0)
+        .mined_by("pickaxe", 0);
 }
 
 fn tick_research_generator(b: &mut SystemBatch<Research>) {

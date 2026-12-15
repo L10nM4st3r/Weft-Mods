@@ -31,6 +31,7 @@ config.keytips.disabled_stats.tooltip = A list of all keywords you want disabled
 keytips.keyword.placeable = {#06585e}Placeable
 keytips.keyword.sticky = {#41d61b}Sticky
 keytips.keyword.conductive = {#c4972f}Conductive
+keytips.keyword.heat_conductive = {#ed6409}Spreads Heat
 keytips.keyword.gravity = {#bf858a}Gravity
 keytips.keyword.crafter = {#936a19}Crafter
 keytips.keyword.storage = {#936a19}Storage
@@ -49,6 +50,7 @@ keytips.stat.consumes_energy = {#a09d9b}Energy Consumed: {#f5fc2f}{0}{#a09d9b}/T
 keytips.stat.generates_energy = {#a09d9b}Energy Generated: {#f5fc2f}{0}{#a09d9b}/T
 keytips.stat.stores_energy = {#a09d9b}Energy Storage Capacity: {#f5fc2f}{0}{#a09d9b}
 keytips.stat.smelting_speed = {#a09d9b}Smelting Speed: {#e26416}{0}%{#a09d9b}
+keytips.stat.cooling = {#a09d9b}Cooling Strength: {#c3d61b}{0}%{#a09d9b}
 
 
 keytips.flavor_text.base:stick = 'It's sticky!'

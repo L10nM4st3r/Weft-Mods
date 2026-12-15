@@ -8,6 +8,7 @@ use weft_sdk::*;
 /// Each crop: a wild plant found in the world, the crop it is planted as on farmland, and the
 /// food both give.
 const CROPS: [(&str, u32); 3] = [("carrot", 1), ("potato", 2), ("onion", 2)];
+const CROPS_HITBOX_HEIGHT: [f32; 10] = [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0];
 
 pub fn register(r: &mut Registry) {
     let tetanus = r.has_mod("tetanus");
@@ -17,7 +18,7 @@ pub fn register(r: &mut Registry) {
         r.block(wild)
             .sound_group("base:block.grass")
             .plant()
-            .hitbox([5.0, 0.0, 5.0], [11.0, 10.0, 11.0])
+            .hitbox([3.0, 0.0, 3.0], [13.0, 10.0, 13.0])
             .needs_below("#plant_soil")
             .set(&FLAMMABLE, 15)
             .tag("plant")
@@ -30,7 +31,15 @@ pub fn register(r: &mut Registry) {
         r.block(crop)
             .sound_group("base:block.grass")
             .prop("age", 0..=6)
-            .states(move |p, s| s.texture(&format!("{name}_stage_{}", p.get("age"))))
+            .states(move |p: &Props, s: State| {
+                let age = p.get("age");
+                let height = age
+                    .parse::<usize>()
+                    .ok()
+                    .and_then(|index| CROPS_HITBOX_HEIGHT.get(index));
+                s.texture(&format!("{name}_stage_{}", age))
+                    .hitbox([3.0, 0.0, 3.0], [13.0, *height.unwrap_or(&4.0), 13.0])
+            })
             .plant()
             .shares_cell_with("#water")
             .needs_below("#crop_soil")

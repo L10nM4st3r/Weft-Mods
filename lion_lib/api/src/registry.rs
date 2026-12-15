@@ -192,6 +192,7 @@ pub fn connected_pane_block<'a>(b: BlockBuilder<'a>, connected_tag: &Tag, half_w
         .prop("east", ["no", "yes"])
         .prop("west", ["no", "yes"])
         .tag("non_full_block")
+        .grid_placement()
         .on_neighbor(move |c| crate::block_state::on_neighbor_horizontal_connection(c, &connected_tag))
         .states(move |p, s| crate::block_state::states_pane_block_connection(p, s, half_width))
 }
@@ -205,6 +206,7 @@ pub fn connected_wall_block<'a>(b: BlockBuilder<'a>, connected_tag: &Tag, half_w
         .prop("east", ["no", "yes"])
         .prop("west", ["no", "yes"])
         .prop("tall", ["no", "yes"])
+        .grid_placement()
         .on_neighbor(move |c| crate::block_state::on_neighbor_wall_connections(c, &connected_tag))
         .states(move |p, s| crate::block_state::states_wall_block_connection(p, s, half_width))
 }
@@ -269,36 +271,34 @@ pub fn stone_blockset(r: &mut Registry, set_name: &str, hardness: f32, density: 
     let mossy_tiles = Block::generated(format!("mossy_{set_name}_tiles"));
     let pillar = Block::generated(format!("{set_name}_pillar"));
 
-    for (block, drops, kind, tag, shapes, wall, overlay, enabled) in [
-        (stone_block, cobblestone, "rock", if can_have_ores { "stone_ore_replaceables" } else { "" }, true, true, "", true),
-        (cobblestone, cobblestone, "cobblestone", "materials/stone", true, true, "", true),
+    for (block, drops, kind, tag, shapes, wall, enabled) in [
         (
-            mossy_cobblestone,
-            mossy_cobblestone,
-            "mossy_cobblestone",
-            "materials/mossy_stone",
+            stone_block,
+            if natural { cobblestone } else { stone_block },
+            "rock",
+            if can_have_ores { "stone_ore_replaceables" } else { "" },
             true,
             true,
-            "mossy_cobblestone_overlay",
-            natural,
+            true,
         ),
-        (smooth, smooth, "smooth_rock", "materials/smooth_rock", true, true, "", crafted),
-        (bricks, bricks, "bricks", "bricks", true, true, "", crafted),
-        (cracked_bricks, cracked_bricks, "cracked_bricks", "cracked_bricks", true, true, "", crafted),
-        (mossy_bricks, mossy_bricks, "mossy_bricks", "mossy_bricks", true, true, "mossy_bricks_overlay", crafted),
-        (tiles, tiles, "tiles", "tiles", true, true, "", crafted),
-        (cracked_tiles, cracked_tiles, "cracked_tiles", "cracked_tiles", true, true, "", crafted),
-        (mossy_tiles, mossy_tiles, "mossy_tiles", "mossy_tiles", true, true, "mossy_tiles_overlay", crafted),
-        (pillar, pillar, "rock_pillar", "rock_pillar", false, false, "", crafted),
+        (cobblestone, cobblestone, "cobblestone", "materials/stone", true, true, natural),
+        (mossy_cobblestone, mossy_cobblestone, "mossy_cobblestone", "materials/mossy_stone", true, true, natural),
+        (smooth, smooth, "smooth_rock", "materials/smooth_rock", true, true, crafted),
+        (bricks, bricks, "bricks", "bricks", true, true, crafted),
+        (cracked_bricks, cracked_bricks, "cracked_bricks", "cracked_bricks", true, true, crafted),
+        (mossy_bricks, mossy_bricks, "mossy_bricks", "mossy_bricks", true, true, crafted),
+        (tiles, tiles, "tiles", "tiles", true, true, crafted),
+        (cracked_tiles, cracked_tiles, "cracked_tiles", "cracked_tiles", true, true, crafted),
+        (mossy_tiles, mossy_tiles, "mossy_tiles", "mossy_tiles", true, true, crafted),
+        (pillar, pillar, "rock_pillar", "rock_pillar", false, false, crafted),
     ] {
         if !enabled {
             continue;
         }
 
-        let texure = &block.name().replace("mossy_", "");
         let b = stone(r, block)
             .tag(kind)
-            .texture(texure)
+            .texture(block.name())
             .hardness(hardness)
             .density(density)
             .tag(&format!("{kind}/{set_name}"))
@@ -306,12 +306,10 @@ pub fn stone_blockset(r: &mut Registry, set_name: &str, hardness: f32, density: 
             .tag("full_block")
             .drops(drops.name(), 1);
 
-        let b = if !overlay.is_empty() { b.layer(overlay) } else { b };
-
         drop(if !tag.is_empty() { b.tag(tag) } else { b });
 
         if shapes {
-            generate_shapes(r, &block, wall, texure);
+            generate_shapes(r, &block, wall, block.name());
         }
     }
 }

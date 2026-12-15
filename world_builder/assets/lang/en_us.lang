@@ -1,0 +1,35 @@
+mod.world_builder.name = World Builder
+mod.world_builder.description = Adds helpful utilities to builders.
+mod.world_builder.authors = L10nM4st3r
+
+item.world_builder.stack_wand = Stack Wand
+item.world_builder.stack_wand.tooltip = When clicking on a block, fills every matching block adjacent to the clicked face with that same block.
+
+item.world_builder.select_wand = Selection Wand
+item.world_builder.select_wand.tooltip = Use the RMB and LMB to select an area. This area is used for all worldbuilder //* commands.
+
+item.world_builder.mirror_wand = Mirror Wand
+item.world_builder.mirror_wand.tooltip = Spawns a magic mirror, which copies every block you place behind it.
+
+
+system.world_builder.selection_wand_start = Start point created. Punch block to pick other corner.
+system.world_builder.selection_wand_end = End point created. Use block to pick other corner.
+system.world_builder.selection_wand_cleared = Selection cleared.
+
+command.world_builder.set.no_selection = Please use the selection want to create a selection.
+command.world_builder.set.too_large = Selection is too large ({0} > 262144), please choose a smaller selection.
+command.world_builder.set.unloaded = Parts of the selection isn't loaded. Worldbuilder doesn't yet support loading areas.
+command.world_builder.set.failed = Could not fill the selection.
+command.world_builder.set.no_block_chosen = No block chosen or held.
+
+
+
+command.world_builder.undo.empty = There is nothing in the undo history.
+command.world_builder.undo.wrong_dimension = You are in the wrong dimension to undo this.
+command.world_builder.undo.unloaded = Parts of the area are unloaded, cannot undo.
+command.world_builder.undo.failed = The undo failed.
+command.world_builder.undo.done = Undone.
+command.world_builder.grow.invalid_input = Invalid input. Syntax is //grow [x] [y] [z]
+command.world_builder.shrink.invalid_input = Invalid input. Syntax is //shrink [x] [y] [z]
+
+command.world_builder.area.explain = Start: {0}, {1}, {2} - End: {3}, {4}, {5} (Area: {6} blocks). Size: x={7}, y={8}, z={9}.

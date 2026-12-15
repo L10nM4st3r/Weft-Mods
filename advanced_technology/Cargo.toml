@@ -1,6 +1,6 @@
 [package]
 name = "advanced_technology"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 
 [lib]
@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
 # name = "examplemod"
 
 [dependencies]
-weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
-base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.1" }
+weft_sdk = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
+base_api = { git = "https://github.com/Weft-Rust/Weft", tag="v26.12.2" }
 lion_lib_api = { path = "../lion_lib/api" }
 keytips_api = { path = "../keytips/api" }
 advanced_technology_api = { path = "api" }

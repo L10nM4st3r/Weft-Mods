@@ -200,12 +200,10 @@ impl KeytipsTooltip {
                     let mut parts = stat.split(':');
                     let keyword = parts.next()?;
                     let key = format!("keytips.stat.{keyword}");
-                    let template = tip.translate(&key, &[]);
-
-                    if template == key {
+                    if !tip.has_translation(&key) {
                         return None;
                     }
-
+                    let template = tip.translate(&key, &[]);
                     let mut text = template;
                     for (index, value) in parts.enumerate() {
                         text = text.replace(&format!("{{{index}}}"), value);
@@ -225,11 +223,17 @@ impl KeytipsTooltip {
         let flavor_text_key = format!("keytips.flavor_text.{}", self.id);
         let bottom_text_key = format!("keytips.bottom_text.{}", self.id);
 
-        let description_lang1 = tip.translate(&description_key1, &[]);
-        let description_lang2 = tip.translate(&description_key2, &[]);
-        let description_lang3 = tip.translate(&description_key3, &[]);
-        let flavor_text_lang = tip.translate(&flavor_text_key, &[]);
-        let bottom_text_lang = tip.translate(&bottom_text_key, &[]);
+        fn translate_or_empty(tip: &Tooltip, key: &str) -> String {
+            if !tip.has_translation(&key) {
+                return "".to_string();
+            }
+            tip.translate(&key, &[])
+        }
+        let description_lang1 = translate_or_empty(tip, &description_key1);
+        let description_lang2 = translate_or_empty(tip, &description_key2);
+        let description_lang3 = translate_or_empty(tip, &description_key3);
+        let flavor_text_lang = translate_or_empty(tip, &flavor_text_key);
+        let bottom_text_lang = translate_or_empty(tip, &bottom_text_key);
 
         let mut description = self.description.clone();
         let mut flavor_text = self.flavor_text.clone();

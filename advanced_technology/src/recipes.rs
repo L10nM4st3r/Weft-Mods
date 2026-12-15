@@ -25,6 +25,7 @@ pub fn register(r: &mut Registry) {
         &["ini", " s ", " s "],
         &[('s', "base:stick"), ('i', "#materials/iron"), ('n', "base:iron_block")],
     );
+    r.shaped(&CRAFTING, "iron_wrench", 1, &[" p ", " ip", "i  "], &[('s', "base:stick"), ('i', "#materials/iron"), ('p', "#plates/iron")]);
     r.shapeless(&CRAFTING, "#plates/{m}", 1, &["#tools/hammer", "#ingots/{m}"], 0)
         .wear(0, 1);
     r.shapeless(&CRAFTING, "#wires/{m}", 2, &["#tools/wire_cutter", "#plates/{m}"], 0)

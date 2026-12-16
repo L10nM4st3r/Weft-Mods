@@ -1,4 +1,4 @@
-use base_api::recipes::{CRAFTING, SMELTING};
+use base_api::recipes::CRAFTING;
 use weft_sdk::*;
 
 pub fn register(r: &mut Registry) {

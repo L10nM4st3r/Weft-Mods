@@ -6,19 +6,82 @@ mod.slow_start.authors = L10nM4st3r
 death.slow_start.broken_fist = {0} died of broken fist.
 
 
-item.slow_start.stone_club = Stone Club
-item.slow_start.stone_axe = {lang:item.base.stone_axe}
-item.slow_start.stone_pickaxe = {lang:item.base.stone_pickaxe}
-
 item.base.wood_sword = Blunt Wooden Sword
 block.slow_start.slate_shard = Slate Shard
 item.slow_start.slate_shard_item = Slate Shard
 block.slow_start.slate_shard_item.tooltip = {on_key:!core:sneak}{lang:tooltip.more}{/on_key}{on_key:core:sneak}Can carve and sharpen rocks, to be used for stone tools. Put a Stone Pebble in your offhand, hold a Slate Shard, and hold click.{/on_key}
 
-item.slow_start.carved_rock = Carved Rock
-item.slow_start.blunt_rock = Blunt Rock
-item.slow_start.sharp_rock = Sharp Rock
-item.slow_start.pointy_rock = Pointy Rock
+item.slow_start.limestone_carved_rock = Carved Limestone Rock
+item.slow_start.limestone_blunt_rock = Blunt Limestone Rock
+item.slow_start.limestone_sharp_rock = Sharp Limestone Rock
+item.slow_start.limestone_pointy_rock = Pointy Limestone Rock
+item.slow_start.stone/limestone_club = Limestone Club
+item.slow_start.stone/limestone_axe = Limestone Axe
+item.slow_start.stone/limestone_pickaxe = Limestone Pickaxe
+
+item.slow_start.marble_carved_rock = Carved Marble Rock
+item.slow_start.marble_blunt_rock = Blunt Marble Rock
+item.slow_start.marble_sharp_rock = Sharp Marble Rock
+item.slow_start.marble_pointy_rock = Pointy Marble Rock
+item.slow_start.stone/marble_club = Marble Club
+item.slow_start.stone/marble_axe = Marble Axe
+item.slow_start.stone/marble_pickaxe = Marble Pickaxe
+
+item.slow_start.granite_carved_rock = Carved Granite Rock
+item.slow_start.granite_blunt_rock = Blunt Granite Rock
+item.slow_start.granite_sharp_rock = Sharp Granite Rock
+item.slow_start.granite_pointy_rock = Pointy Granite Rock
+item.slow_start.stone/granite_club = Granite Club
+item.slow_start.stone/granite_axe = Granite Axe
+item.slow_start.stone/granite_pickaxe = Granite Pickaxe
+
+item.slow_start.basalt_carved_rock = Carved Basalt Rock
+item.slow_start.basalt_blunt_rock = Blunt Basalt Rock
+item.slow_start.basalt_sharp_rock = Sharp Basalt Rock
+item.slow_start.basalt_pointy_rock = Pointy Basalt Rock
+item.slow_start.stone/basalt_club = Basalt Club
+item.slow_start.stone/basalt_axe = Basalt Axe
+item.slow_start.stone/basalt_pickaxe = Basalt Pickaxe
+
+item.slow_start.sandstone_carved_rock = Carved Sandstone Rock
+item.slow_start.sandstone_blunt_rock = Blunt Sandstone Rock
+item.slow_start.sandstone_sharp_rock = Sharp Sandstone Rock
+item.slow_start.sandstone_pointy_rock = Pointy Sandstone Rock
+item.slow_start.stone/sandstone_club = Sandstone Club
+item.slow_start.stone/sandstone_axe = Sandstone Axe
+item.slow_start.stone/sandstone_pickaxe = Sandstone Pickaxe
+
+item.slow_start.obsidian_carved_rock = Carved Obsidian Rock
+item.slow_start.obsidian_blunt_rock = Blunt Obsidian Rock
+item.slow_start.obsidian_sharp_rock = Sharp Obsidian Rock
+item.slow_start.obsidian_pointy_rock = Pointy Obsidian Rock
+item.slow_start.stone/obsidian_club = Obsidian Club
+item.slow_start.stone/obsidian_axe = Obsidian Axe
+item.slow_start.stone/obsidian_pickaxe = Obsidian Pickaxe
+
+item.slow_start.iron_carved_rock = Carved Iron Rock
+item.slow_start.iron_blunt_rock = Blunt Iron Rock
+item.slow_start.iron_sharp_rock = Sharp Iron Rock
+item.slow_start.iron_pointy_rock = Pointy Iron Rock
+item.slow_start.stone/iron_club = Iron Rock Club
+item.slow_start.stone/iron_axe = Iron Rock Axe
+item.slow_start.stone/iron_pickaxe = Iron Rock Pickaxe
+
+item.slow_start.copper_carved_rock = Carved Copper Rock
+item.slow_start.copper_blunt_rock = Blunt Copper Rock
+item.slow_start.copper_sharp_rock = Sharp Copper Rock
+item.slow_start.copper_pointy_rock = Pointy Copper Rock
+item.slow_start.stone/copper_club = Copper Rock Club
+item.slow_start.stone/copper_axe = Copper Rock Axe
+item.slow_start.stone/copper_pickaxe = Copper Rock Pickaxe
+
+item.slow_start.slate_carved_rock = Carved Slate Rock
+item.slow_start.slate_blunt_rock = Blunt Slate Rock
+item.slow_start.slate_sharp_rock = Sharp Slate Rock
+item.slow_start.slate_pointy_rock = Pointy Slate Rock
+item.slow_start.stone/slate_club = Slate Club
+item.slow_start.stone/slate_axe = Slate Axe
+item.slow_start.stone/slate_pickaxe = Slate Pickaxe
 
 item.slow_start.raw_iron_nugget = Raw Iron Nugget
 item.slow_start.raw_iron_chunk = Raw Iron Chunk

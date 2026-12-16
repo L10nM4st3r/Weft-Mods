@@ -25,8 +25,10 @@ pub fn register(r: &mut Registry) {
         .inputs(1, 1)
         .outputs(1, 1);
 
-    r.shapeless(&WHETSTONE_SHARPENING, "carved_rock", 1, &["#stone_pebble"], 600);
-    r.shapeless(&WHETSTONE_SHARPENING, "#whetstone_output/{m}", 1, &["#whetstone_input/{m}"], 600);
+    r.shapeless(&WHETSTONE_SHARPENING, "#carved_tool_rock/{m}", 1, &["#pebble/{m}"], 600);
+    r.shapeless(&WHETSTONE_SHARPENING, "#blunt_tool_rock/{m}", 1, &["#carved_tool_rock/{m}"], 600);
+    r.shapeless(&WHETSTONE_SHARPENING, "#sharp_tool_rock/{m}", 1, &["#blunt_tool_rock/{m}"], 600);
+    r.shapeless(&WHETSTONE_SHARPENING, "#pointy_tool_rock/{m}", 1, &["#sharp_tool_rock/{m}"], 600);
 
     // Disable vanilla logs -> planks and crafting table recipes
     r.remove(&Recipe::named("base:crafting/crafting_table"));
@@ -38,6 +40,7 @@ pub fn register(r: &mut Registry) {
     r.remove(&Recipe::named("base:crafting/#hoes/{m}"));
     r.remove(&Recipe::named("base:crafting/#planks/{m}"));
     r.remove(&Recipe::named("beauty_of_nature:pebble_to_ore"));
+    r.remove(&Recipe::named("beauty_of_nature:pebble_to_rock"));
 
     for crafting_tier in [&PRIMITIVE_CRAFTING] {
         if r.has_mod("tetanus") {
@@ -72,7 +75,7 @@ pub fn register(r: &mut Registry) {
         r.shaped(crafting_tier, "#hollow_log/{m}", 4, &[" # ", "# #", " # "], &[('#', "#hollow_log_of/{m}")]);
 
         r.shapeless(crafting_tier, "base:mossy_cobbled_limestone", 1, &["base:cobbled_limestone", "base:moss"], 0);
-        r.shaped(crafting_tier, "base:cobbled_limestone", 1, &["##", "##"], &[('#', "#stone_pebble")]);
+        r.shaped(&CRAFTING, "#cobblestone/{m}", 1, &["##", "##"], &[('#', "#pebble/{m}")]);
     }
 
     for crafting_tier in [&CRAFTING, &PRIMITIVE_CRAFTING] {
@@ -101,15 +104,51 @@ pub fn register(r: &mut Registry) {
             .hidden();
 
         // Stone tools
-        r.shaped(crafting_tier, "stone_club", 1, &["s ", "p#"], &[('#', "#stick"), ('s', "#blunt_tool_rock"), ('p', "#plant_string")])
-            .hidden();
-        r.shaped(crafting_tier, "stone_axe", 1, &["s ", "p#"], &[('#', "#stick"), ('s', "#sharp_tool_rock"), ('p', "#plant_string")])
-            .hidden();
-        r.shaped(crafting_tier, "stone_pickaxe", 1, &["s ", "#p"], &[('#', "#stick"), ('s', "#pointy_tool_rock"), ('p', "#plant_string")])
-            .hidden();
-        r.shaped(crafting_tier, "stone_club", 1, &["s ", "#p"], &[('#', "#stick"), ('s', "#blunt_tool_rock"), ('p', "#plant_string")]);
-        r.shaped(crafting_tier, "stone_axe", 1, &["s ", "#p"], &[('#', "#stick"), ('s', "#sharp_tool_rock"), ('p', "#plant_string")]);
-        r.shaped(crafting_tier, "stone_pickaxe", 1, &["s ", "#p"], &[('#', "#stick"), ('s', "#pointy_tool_rock"), ('p', "#plant_string")]);
+        r.shaped(
+            crafting_tier,
+            "#pickaxes/stone/{m}",
+            1,
+            &["s ", "p#"],
+            &[('#', "#stick"), ('s', "#blunt_tool_rock/{m}"), ('p', "#plant_string")],
+        )
+        .hidden();
+        r.shaped(
+            crafting_tier,
+            "#axes/stone/{m}",
+            1,
+            &["s ", "p#"],
+            &[('#', "#stick"), ('s', "#sharp_tool_rock/{m}"), ('p', "#plant_string")],
+        )
+        .hidden();
+        r.shaped(
+            crafting_tier,
+            "#pickaxes/stone/{m}",
+            1,
+            &["s ", "#p"],
+            &[('#', "#stick"), ('s', "#pointy_tool_rock/{m}"), ('p', "#plant_string")],
+        )
+        .hidden();
+        r.shaped(
+            crafting_tier,
+            "#clubs/stone/{m}",
+            1,
+            &["s ", "#p"],
+            &[('#', "#stick"), ('s', "#blunt_tool_rock/{m}"), ('p', "#plant_string")],
+        );
+        r.shaped(
+            crafting_tier,
+            "#axes/stone/{m}",
+            1,
+            &["s ", "#p"],
+            &[('#', "#stick"), ('s', "#sharp_tool_rock/{m}"), ('p', "#plant_string")],
+        );
+        r.shaped(
+            crafting_tier,
+            "#pickaxes/stone/{m}",
+            1,
+            &["s ", "#p"],
+            &[('#', "#stick"), ('s', "#pointy_tool_rock/{m}"), ('p', "#plant_string")],
+        );
 
         // Other crafting
         r.shaped(crafting_tier, "drying_rack", 1, &["ss", "##"], &[('#', "#logs"), ('s', "#stick")]);

@@ -1,7 +1,6 @@
 //! What the overworld has more of: flowers, branches, pebbles and wild crops on the surface
 //! (scatters, by biome), and dense rock deep down with ores of its own.
-
-use base_api::blocks::{COAL_ORE, COPPER_ORE, DIAMOND_ORE, GOLD_ORE, IRON_ORE, MOSS, REDSTONE_ORE};
+use base_api::blocks::MOSS;
 use base_api::tree_kind::TREE_KINDS;
 use base_api::util::gentle;
 use base_api::{dimensions::OVERWORLD, tree_kind::FLOWER_COVER};
@@ -80,8 +79,8 @@ const UPPER_CORE_BOTTOM: i32 = -5_155_000;
 const WILD_CROPS: &str = "wild_carrot:1 wild_potato:1 wild_onion:1";
 const DESERT_CROPS: &str = "dead_bush:1 dry_grass:2";
 
-const DEFAULT_PEBBLES: &str = "beauty_of_nature:stone_pebble:38 beauty_of_nature:iron_pebble:1 beauty_of_nature:copper_pebble:1";
-const MOUNTAIN_PEBBLES: &str = "beauty_of_nature:stone_pebble:38 beauty_of_nature:iron_pebble:2 beauty_of_nature:copper_pebble:2";
+const DEFAULT_PEBBLES: &str = "beauty_of_nature:limestone_pebble:20 beauty_of_nature:obsidian_pebble:5 beauty_of_nature:granite_pebble:5 beauty_of_nature:marble_pebble:5 beauty_of_nature:sandstone_pebble:5 beauty_of_nature:iron_pebble:1 beauty_of_nature:copper_pebble:1";
+const MOUNTAIN_PEBBLES: &str = "beauty_of_nature:limestone_pebble:20 beauty_of_nature:obsidian_pebble:5 beauty_of_nature:granite_pebble:5 beauty_of_nature:marble_pebble:5 beauty_of_nature:sandstone_pebble:5 beauty_of_nature:iron_pebble:2 beauty_of_nature:copper_pebble:2";
 
 const DIRECTIONS: [&str; 4] = ["north", "east", "south", "west"];
 

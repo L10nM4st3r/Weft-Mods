@@ -7,11 +7,6 @@ use weft_sdk::{abi::OFF_HAND_SLOT, *};
 
 pub static WOODEN_SWORD: Item = Item::named("base:wood_sword");
 
-pub static CARVED_ROCK: Item = Item::named("carved_rock");
-pub static BLUNT_ROCK: Item = Item::named("blunt_rock");
-pub static SHARP_ROCK: Item = Item::named("sharp_rock");
-pub static POINTY_ROCK: Item = Item::named("pointy_rock");
-
 pub static SLATE_SHARD_ITEM: Item = Item::named("slate_shard_item");
 pub static SLATE_SHARD: Block = Block::named("slate_shard");
 pub static RAW_IRON_CHUNK: Item = Item::named("raw_iron_chunk");
@@ -57,7 +52,7 @@ pub fn register(r: &mut Registry) {
         })
         .use_ticks(20 * 30)
         .places(&SLATE_SHARD)
-        .tag("slate_pebble")
+        .tag("pebble/slate")
         .tag("pebble")
         .texture("slate_shard")
         .tab(&INGREDIENTS);
@@ -78,24 +73,40 @@ pub fn register(r: &mut Registry) {
         .drops(SLATE_SHARD_ITEM.name(), 1)
         .no_item();
 
-    r.item(&CARVED_ROCK)
-        .tag("whetstone_input/blunt_rock")
-        .tag("carved_tool_rock")
-        .tab(&INGREDIENTS);
-    r.item(&BLUNT_ROCK)
-        .tag("whetstone_output/blunt_rock")
-        .tag("whetstone_input/sharp_rock")
-        .tag("blunt_tool_rock")
-        .tab(&INGREDIENTS);
-    r.item(&SHARP_ROCK)
-        .tag("whetstone_output/sharp_rock")
-        .tag("whetstone_input/pointy_rock")
-        .tag("sharp_tool_rock")
-        .tab(&INGREDIENTS);
-    r.item(&POINTY_ROCK)
-        .tag("whetstone_output/pointy_rock")
-        .tag("pointy_tool_rock")
-        .tab(&INGREDIENTS);
+    for (material, mining_speed, durability) in [
+        ("limestone", 4.0, 145),
+        ("granite", 4.1, 140),
+        ("sandstone", 4.2, 125),
+        ("marble", 4.1, 135),
+        ("basalt", 3.9, 150),
+        ("slate", 3.9, 155),
+        ("obsidian", 4.5, 90),
+        ("copper", 3.8, 165),
+        ("iron", 3.7, 175),
+    ] {
+        r.item(Item::generated(format!("{material}_carved_rock")))
+            .texture(&format!("stone/{material}_carved_rock"))
+            .tag(&format!("carved_tool_rock/{material}"))
+            .tab(&INGREDIENTS);
+        r.item(Item::generated(format!("{material}_blunt_rock")))
+            .texture(&format!("stone/{material}_blunt_rock"))
+            .tag(&format!("blunt_tool_rock/{material}"))
+            .tab(&INGREDIENTS);
+        r.item(Item::generated(format!("{material}_sharp_rock")))
+            .texture(&format!("stone/{material}_sharp_rock"))
+            .tag(&format!("sharp_tool_rock/{material}"))
+            .tab(&INGREDIENTS);
+        r.item(Item::generated(format!("{material}_pointy_rock")))
+            .texture(&format!("stone/{material}_pointy_rock"))
+            .tag(&format!("pointy_tool_rock/{material}"))
+            .tab(&INGREDIENTS);
+
+        lion_lib_api::registry::create_tool_material(&format!("stone/{material}"), tool_tier::STONE, 1.0, mining_speed, durability)
+            .add_axe(5.0, 0.91)
+            .add_pickaxe()
+            .add_club()
+            .register(r);
+    }
 
     r.item(&RAW_IRON_CHUNK)
         .tag("raw_chunk/iron")
@@ -136,12 +147,6 @@ pub fn register(r: &mut Registry) {
         .add_axe(2.5, 0.8)
         .add_pickaxe()
         .add_knife()
-        .register(r);
-
-    lion_lib_api::registry::create_tool_material(&"stone", tool_tier::STONE, 1.0, 4.0, 145)
-        .add_axe(5.0, 0.91)
-        .add_pickaxe()
-        .add_club()
         .register(r);
 }
 

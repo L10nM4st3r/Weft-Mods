@@ -7,9 +7,14 @@ use base_api::{
 use weft_sdk::*;
 
 pub static BRANCH: Block = Block::named("branch");
-pub static STONE_PEBBLE: Block = Block::named("stone_pebble");
+pub static LIMESTONE_PEBBLE: Block = Block::named("limestone_pebble");
 pub static IRON_PEBBLE: Block = Block::named("iron_pebble");
 pub static COPPER_PEBBLE: Block = Block::named("copper_pebble");
+pub static GRANITE_PEBBLE: Block = Block::named("granite_pebble");
+pub static MARBLE_PEBBLE: Block = Block::named("marble_pebble");
+pub static OBSIDIAN_PEBBLE: Block = Block::named("obsidian_pebble");
+pub static SANDSTONE_PEBBLE: Block = Block::named("sandstone_pebble");
+pub static BASALT_PEBBLE: Block = Block::named("basalt_pebble");
 
 pub static BLUE_ORCHID: Block = Block::named("blue_orchid");
 pub static PURPLE_MUSHROOM: Block = Block::named("purple_mushroom");
@@ -63,6 +68,9 @@ fn plant<'a>(r: &'a mut Registry, handle: &'static Block, soil: &str, (min, max)
 }
 
 pub fn register(r: &mut Registry) {
+    let shears = Cond::tool("#tools/shears");
+    let pickaxe = Cond::tool("#tools/pickaxe");
+
     // Lying on the ground, turned the way it was placed. Picked up as itself; burns and crafts
     // like a stick.
     r.block(&BRANCH)
@@ -84,59 +92,37 @@ pub fn register(r: &mut Registry) {
         .item_texture("fallen_branch")
         .tab(&NATURAL);
 
-    r.block(&STONE_PEBBLE)
-        .sound_group("base:block.stone")
-        .texture("base:limestone")
-        .item_texture("stone_pebble")
-        .model_file("pebble")
-        .hardness(0.1)
-        .density(0.05)
-        .mined_by("pickaxe", tool_tier::WOOD)
-        .not_solid()
-        .replaceable()
-        .shares_cell_with("#water")
-        .on_sides(Facings::only(&[Dir::Down]))
-        .facing(Facings::HORIZONTAL, Toward::Face)
-        .tag("stone_pebble")
-        .tag("pebble")
-        .tag("non_full_block")
-        .tab(&NATURAL);
+    for (block, texture, kind) in [
+        (&LIMESTONE_PEBBLE, "base:limestone", "limestone"),
+        (&COPPER_PEBBLE, "copper_pebble", "copper"),
+        (&IRON_PEBBLE, "iron_pebble", "iron"),
+        (&OBSIDIAN_PEBBLE, "base:obsidian", "obsidian"),
+        (&GRANITE_PEBBLE, "base:granite", "granite"),
+        (&MARBLE_PEBBLE, "base:marble", "marble"),
+        (&SANDSTONE_PEBBLE, "base:sandstone_top", "sandstone"),
+        (&BASALT_PEBBLE, "base:basalt", "basalt"),
+    ] {
+        r.block(block)
+            .sound_group("base:block.stone")
+            .texture(texture)
+            .item_texture(&format!("{kind}_pebble"))
+            .model_file("pebble")
+            .hardness(0.1)
+            .density(0.05)
+            .mined_by("pickaxe", tool_tier::WOOD)
+            .not_solid()
+            .replaceable()
+            .shares_cell_with("#water")
+            .on_sides(Facings::only(&[Dir::Down]))
+            .facing(Facings::HORIZONTAL, Toward::Face)
+            .tag(&format!("pebble/{kind}"))
+            .tag("pebble")
+            .tag("non_full_block")
+            .tab(&NATURAL);
 
-    r.block(&COPPER_PEBBLE)
-        .sound_group("base:block.stone")
-        .texture("copper_pebble")
-        .item_texture("copper_pebble")
-        .model_file("pebble")
-        .hardness(0.1)
-        .density(0.05)
-        .mined_by("pickaxe", tool_tier::WOOD)
-        .not_solid()
-        .replaceable()
-        .shares_cell_with("#water")
-        .on_sides(Facings::only(&[Dir::Down]))
-        .facing(Facings::HORIZONTAL, Toward::Face)
-        .tag("pebble/copper")
-        .tag("pebble")
-        .tag("non_full_block")
-        .tab(&NATURAL);
-
-    r.block(&IRON_PEBBLE)
-        .sound_group("base:block.stone")
-        .texture("iron_pebble")
-        .item_texture("iron_pebble")
-        .model_file("pebble")
-        .hardness(0.1)
-        .density(0.1)
-        .mined_by("pickaxe", tool_tier::WOOD)
-        .not_solid()
-        .replaceable()
-        .shares_cell_with("#water")
-        .on_sides(Facings::only(&[Dir::Down]))
-        .facing(Facings::HORIZONTAL, Toward::Face)
-        .tag("pebble/iron")
-        .tag("pebble")
-        .tag("non_full_block")
-        .tab(&NATURAL);
+        r.loot(block)
+            .pool(Pool::new().when(pickaxe.clone()).item(block.name()));
+    }
 
     plant(r, &BLUE_ORCHID, "#plant_soil", SMALL).texture("flower_blue_orchid");
     plant(r, &PURPLE_MUSHROOM, "", SMALL)
@@ -332,9 +318,6 @@ pub fn register(r: &mut Registry) {
     r.tag("desert_plant_soil", &["#plant_soil", "#cactus_soil"]);
     r.tag("plant_overgrown_grass", &["#plant_soil"]);
 
-    let shears = Cond::tool("#tools/shears");
-    let pickaxe = Cond::tool("#tools/pickaxe");
-
     for (grass, chance) in [(&OVERGROWN_GRASS, 0.05), (&LARGE_CLOVER, 0.0)] {
         let loot = r
             .loot(grass)
@@ -348,10 +331,6 @@ pub fn register(r: &mut Registry) {
                     .item(WHEAT_SEEDS.name()),
             );
         }
-    }
-    for pebble in [&STONE_PEBBLE, &IRON_PEBBLE] {
-        r.loot(pebble)
-            .pool(Pool::new().when(pickaxe.clone()).item(pebble.name()));
     }
 }
 

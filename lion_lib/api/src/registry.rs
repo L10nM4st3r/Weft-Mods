@@ -5,8 +5,8 @@ use crate::block_state::{NON_FULL_BLOCK, WALLS};
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 // TOOLS
-pub struct ToolMaterialBuilder<'a> {
-    material_name: &'a str,
+pub struct ToolMaterialBuilder {
+    material_name: String,
     axe_enabled: bool,
     pickaxe_enabled: bool,
     hoe_enabled: bool,
@@ -24,8 +24,8 @@ pub struct ToolMaterialBuilder<'a> {
     durability: u32,
 }
 
-impl ToolMaterialBuilder<'static> {
-    fn create_tool<'a>(self, r: &mut Registry, kind: &str, damage: f32, speed: f32, is_weapon: bool) -> ToolMaterialBuilder<'a> {
+impl ToolMaterialBuilder {
+    fn create_tool<'a>(self, r: &mut Registry, kind: &str, damage: f32, speed: f32, is_weapon: bool) -> ToolMaterialBuilder {
         let b = r
             .item(Item::generated(format!("{}_{kind}", self.material_name)))
             .tool(kind, self.level)
@@ -55,7 +55,7 @@ impl ToolMaterialBuilder<'static> {
     }
 
     /// Allows this tool material to create a axe item.
-    pub fn add_axe<'a>(mut self, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder<'a> {
+    pub fn add_axe<'a>(mut self, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder {
         self.axe_enabled = true;
         self.axe_damage = axe_damage;
         self.axe_speed = axe_speed;
@@ -63,13 +63,13 @@ impl ToolMaterialBuilder<'static> {
     }
 
     /// Allows this tool material to create a pickaxe item.
-    pub fn add_pickaxe<'a>(mut self) -> ToolMaterialBuilder<'a> {
+    pub fn add_pickaxe<'a>(mut self) -> ToolMaterialBuilder {
         self.pickaxe_enabled = true;
         self
     }
 
     /// Allows this tool material to create a hoe item. Note: Usually hoes deal 1 damage.
-    pub fn add_hoe<'a>(mut self, hoe_damage: f32, hoe_speed: f32) -> ToolMaterialBuilder<'a> {
+    pub fn add_hoe<'a>(mut self, hoe_damage: f32, hoe_speed: f32) -> ToolMaterialBuilder {
         self.hoe_enabled = true;
         self.hoe_speed = hoe_speed;
         self.hoe_damage = hoe_damage;
@@ -77,13 +77,13 @@ impl ToolMaterialBuilder<'static> {
     }
 
     /// Allows this tool material to create a shovel item.
-    pub fn add_shovel<'a>(mut self) -> ToolMaterialBuilder<'a> {
+    pub fn add_shovel<'a>(mut self) -> ToolMaterialBuilder {
         self.shovel_enabled = true;
         self
     }
 
     /// Allows this tool material to create all vanilla tools (does not include weapons).
-    pub fn add_vanilla_tools<'a>(mut self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder<'a> {
+    pub fn add_vanilla_tools<'a>(mut self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder {
         self.shovel_enabled = true;
         self.hoe_enabled = true;
         self.hoe_speed = hoe_speed;
@@ -96,14 +96,14 @@ impl ToolMaterialBuilder<'static> {
     }
 
     /// Allows this tool material to create all vanilla tools and weapons.
-    pub fn add_all_vanilla<'a>(self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder<'a> {
+    pub fn add_all_vanilla<'a>(self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder {
         let mut s = self.add_vanilla_tools(hoe_damage, hoe_speed, axe_damage, axe_speed);
         s.sword_enabled = true;
         s
     }
 
     /// Allows this tool material to create all vanilla and modded tools and weapons.
-    pub fn add_all<'a>(self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder<'a> {
+    pub fn add_all<'a>(self, hoe_damage: f32, hoe_speed: f32, axe_damage: f32, axe_speed: f32) -> ToolMaterialBuilder {
         let mut s = self.add_vanilla_tools(hoe_damage, hoe_speed, axe_damage, axe_speed);
         s.sword_enabled = true;
         s.knife_enabled = true;
@@ -111,19 +111,19 @@ impl ToolMaterialBuilder<'static> {
     }
 
     /// Allows this tool material to create a sword item.
-    pub fn add_sword<'a>(mut self) -> ToolMaterialBuilder<'a> {
+    pub fn add_sword<'a>(mut self) -> ToolMaterialBuilder {
         self.sword_enabled = true;
         self
     }
 
     /// Allows this tool material to create a knife item.
-    pub fn add_knife<'a>(mut self) -> ToolMaterialBuilder<'a> {
+    pub fn add_knife<'a>(mut self) -> ToolMaterialBuilder {
         self.knife_enabled = true;
         self
     }
 
     /// Allows this tool material to create a club item.
-    pub fn add_club<'a>(mut self) -> ToolMaterialBuilder<'a> {
+    pub fn add_club<'a>(mut self) -> ToolMaterialBuilder {
         self.club_enabled = true;
         self
     }
@@ -158,9 +158,9 @@ impl ToolMaterialBuilder<'static> {
 }
 
 /// Creates a tool material helper. Use this when adding new tool material sets.
-pub fn create_tool_material<'a>(material: &'a str, level: u32, damage: f32, mining_speed: f32, durability: u32) -> ToolMaterialBuilder<'a> {
+pub fn create_tool_material(material: &str, level: u32, damage: f32, mining_speed: f32, durability: u32) -> ToolMaterialBuilder {
     return ToolMaterialBuilder {
-        material_name: material,
+        material_name: material.to_string(),
         axe_enabled: false,
         pickaxe_enabled: false,
         hoe_enabled: false,

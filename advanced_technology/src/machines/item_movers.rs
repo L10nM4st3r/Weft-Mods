@@ -128,7 +128,16 @@ pub fn register(r: &mut Registry) {
     r.instance_component(&TRANSPORTER_JUNCTION_COMPONENT_UP_ALT, 64, 0);
     r.system(&TRANSPORTER_JUNCTION_COMPONENT_UP_ALT, |b| tick_transporter(b, 4));
 
-    fn define_transporter(b: BlockBuilder, model: &str, texture: &str, component: &Component<u32>, move_amount: u32, facing: Facings) {
+    fn define_transporter(
+        b: BlockBuilder,
+        model: &str,
+        texture: &str,
+        component: &Component<u32>,
+        move_amount: u32,
+        facing: Facings,
+        drops: &str,
+        sprite: &str,
+    ) {
         let model_prefix = model.to_string();
         b.sound_group("metal")
             .grid_placement()
@@ -140,6 +149,8 @@ pub fn register(r: &mut Registry) {
             .mined_by("pickaxe", 0)
             .model_file(&model)
             .texture(texture)
+            .item_texture(sprite)
+            .drops(drops, 1)
             .tag("non_full_block")
             .tag("item_pipes_extend_to")
             .tag("item_pipes_extends")
@@ -163,7 +174,7 @@ pub fn register(r: &mut Registry) {
             .on_neighbor(|change: &mut BlockEvent| process_item_pipe_state(&change.world(), change.pos(), true))
             .on_place(|w: &World, change: &BlockChange| process_item_pipe_state(w, change.pos, true))
             .on_break(|w: &World, change: &BlockChange| process_near_item_pipe_state(w, change.pos))
-            .facing(facing, Toward::Face)
+            .facing(facing, Toward::Player)
             .attach_with(&component, move_amount)
             .attach(&HOPPER_PULL_TICK_LOCKED)
             .attach(&HOPPER_PUSH_TICK_LOCKED)
@@ -182,7 +193,16 @@ pub fn register(r: &mut Registry) {
             .opens(&TRANSPORTER_MENU);
     }
 
-    define_transporter(r.block(&TRANSPORTER), "item_transporter", "item_transporter", &TRANSPORTER_COMPONENT, 8, Facings::ALL);
+    define_transporter(
+        r.block(&TRANSPORTER),
+        "item_transporter",
+        "item_transporter",
+        &TRANSPORTER_COMPONENT,
+        8,
+        Facings::ALL,
+        TRANSPORTER.name(),
+        "item_pipe",
+    );
     define_transporter(
         r.block(&TRANSPORTER_JUNCTION),
         "item_transporter_junction_down",
@@ -190,6 +210,8 @@ pub fn register(r: &mut Registry) {
         &TRANSPORTER_JUNCTION_COMPONENT,
         8,
         Facings::HORIZONTAL,
+        TRANSPORTER.name(),
+        "item_pipe",
     );
     define_transporter(
         r.block(&TRANSPORTER_JUNCTION_UP),
@@ -198,6 +220,8 @@ pub fn register(r: &mut Registry) {
         &TRANSPORTER_JUNCTION_COMPONENT_UP,
         8,
         Facings::HORIZONTAL,
+        TRANSPORTER.name(),
+        "item_pipe",
     );
 
     define_transporter(
@@ -207,6 +231,8 @@ pub fn register(r: &mut Registry) {
         &TRANSPORTER_JUNCTION_COMPONENT_ALT,
         8,
         Facings::HORIZONTAL,
+        TRANSPORTER.name(),
+        "item_pipe",
     );
     define_transporter(
         r.block(&TRANSPORTER_JUNCTION_UP_ALT),
@@ -215,6 +241,8 @@ pub fn register(r: &mut Registry) {
         &TRANSPORTER_JUNCTION_COMPONENT_UP_ALT,
         8,
         Facings::HORIZONTAL,
+        TRANSPORTER.name(),
+        "item_pipe",
     );
 
     //r.on_event(event, f);
